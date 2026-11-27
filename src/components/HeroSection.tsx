@@ -1,0 +1,348 @@
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'motion/react';
+import { ArrowRight, FileText } from 'lucide-react';
+import { MEDIA_ASSETS } from '../data/catalog';
+
+export type PageId = 'home' | 'about' | 'products' | 'industries' | 'why-us' | 'contact';
+
+interface HeroSectionProps {
+  onNavigate: (pageId: PageId) => void;
+}
+
+interface CounterCardProps {
+  target?: number;
+  prefix?: string;
+  suffix?: string;
+  staticDisplay?: string;
+  label: string;
+  detail: string;
+  accent?: 'orange' | 'blue';
+}
+
+function AnimatedCounter({
+  target,
+  prefix = '',
+  suffix = '',
+  staticDisplay,
+  label,
+  detail,
+  accent = 'orange',
+}: CounterCardProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!inView || target === undefined) return;
+    let frameId = 0;
+    const duration = 850;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(target * eased));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(step);
+      }
+    };
+
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, [inView, target]);
+
+  return (
+    <div
+      ref={ref}
+      className="px-6 py-5 border-t sm:border-t-0 sm:border-l first:border-t-0 sm:first:border-l-0 border-slate-200"
+    >
+      <div className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums tracking-tight">
+        {staticDisplay ? (
+          <span>{staticDisplay}</span>
+        ) : (
+          <span>
+            {prefix}
+            {inView ? count : target}
+            {suffix}
+          </span>
+        )}
+      </div>
+      <div
+        className={`mt-1 text-sm font-semibold ${
+          accent === 'blue' ? 'text-[#0284B2]' : 'text-[#D46212]'
+        }`}
+      >
+        {label}
+      </div>
+      <div className="mt-0.5 text-xs text-slate-500">{detail}</div>
+    </div>
+  );
+}
+
+const HOME_PAGE_LINKS: { page: PageId; number: string; title: string; summary: string; cta: string }[] = [
+  {
+    page: 'products',
+    number: '01',
+    title: 'Valves, Manifolds & Fittings',
+    summary:
+      'Explore needle valves, ball valves, 2/3/5-valve manifolds, and double-ferrule tube fittings.',
+    cta: 'Browse Product Catalog',
+  },
+  {
+    page: 'industries',
+    number: '02',
+    title: '4 Core Process Industries',
+    summary:
+      'Engineered alloy packages for oil & gas, chemical processing, power generation, and instrumentation.',
+    cta: 'View Industry Solutions',
+  },
+  {
+    page: 'why-us',
+    number: '03',
+    title: 'Talawade CNC & QA Standards',
+    summary:
+      '100% hydrostatic shell testing, Go/No-Go thread verification, and EN 10204 3.1 traceability.',
+    cta: 'See Quality Assurance',
+  },
+];
+
+export function HeroSection({ onNavigate }: HeroSectionProps) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <>
+      <section
+        id="home"
+        className="relative overflow-hidden bg-[#F7FAFC] text-slate-900 border-b border-slate-200 blueprint-grid-subtle"
+      >
+        {/* Subtle Aster orange & cerulean ambient washes */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ opacity: [0.4, 0.65, 0.4] }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -top-36 right-0 w-[560px] h-[560px] rounded-full bg-orange-100/60 blur-3xl"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={{ opacity: [0.45, 0.7, 0.45] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -bottom-32 -left-24 w-[540px] h-[540px] rounded-full bg-sky-100/70 blur-3xl"
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-12 lg:pt-16 lg:pb-16">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-6 flex flex-col justify-center py-2">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500 mb-4"
+              >
+                <span className="text-[#0284B2] font-semibold">Talawade, Pune</span>
+                <span aria-hidden="true">·</span>
+                <span>Valves, Manifolds &amp; Tube Fittings</span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">Since 2006</span>
+              </motion.div>
+
+              <h1 className="font-display font-bold text-slate-900 tracking-tight text-balance leading-[1.08] text-[clamp(2.25rem,4.2vw,3.75rem)]">
+                <motion.span
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="block"
+                >
+                  Precision Flow Control.
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                  className="block text-[#0284B2]"
+                >
+                  Built to Last.
+                </motion.span>
+              </h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl"
+              >
+                Trusted manufacturer and supplier of high-quality industrial valves, manifolds and
+                fittings since 2006.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-8 flex flex-wrap items-center gap-3.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => onNavigate('products')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#D46212] hover:bg-[#B8510B] active:bg-[#9F4508] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D46212] focus-visible:ring-offset-2"
+                >
+                  <span>Explore Products</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-[#0284B2] bg-white hover:bg-sky-50/70 border border-sky-200 hover:border-[#0284B2] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2] focus-visible:ring-offset-2"
+                >
+                  <FileText className="w-4 h-4 text-[#D46212]" aria-hidden="true" />
+                  <span>Request a Quote</span>
+                </button>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.36 }}
+                className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500"
+              >
+                <span>SS 316 / 316L · Brass · Monel · Hastelloy</span>
+                <span aria-hidden="true" className="text-slate-300">/</span>
+                <span>Hydrotested up to 10,000 PSI</span>
+                <span aria-hidden="true" className="text-slate-300">/</span>
+                <span>NPT · BSP · Double-Ferrule</span>
+              </motion.div>
+            </div>
+
+            {/* Right Media Column */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 flex"
+            >
+              <div className="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm min-h-[280px] sm:min-h-[360px] lg:h-full">
+                {!imageFailed ? (
+                  <img
+                    src={MEDIA_ASSETS.hero}
+                    alt="Precision CNC-machined SS316 needle valves, 5-valve manifolds, and double-ferrule tube fittings manufactured by Aster Engineering"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImageFailed(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-100 text-slate-700">
+                    <span className="font-display text-lg font-semibold">
+                      SS 316 Instrumentation Valves &amp; Manifolds
+                    </span>
+                    <span className="mt-1 text-xs text-slate-500">
+                      CNC &amp; VMC Precision Machined in Pune
+                    </span>
+                  </div>
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+                <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-white">
+                    5-Valve Manifolds, Needle Valves &amp; Twin-Ferrule Fittings
+                  </span>
+                  <span className="font-mono text-orange-300 tabular-nums">
+                    ASME B16.34 · MSS SP-99
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Clean White 4-Column Counters Strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 rounded-xl border border-slate-200 bg-white shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            <AnimatedCounter
+              target={2006}
+              prefix="Since "
+              label="Manufacturing Heritage"
+              detail="20+ years in Talawade, Pune"
+              accent="orange"
+            />
+            <AnimatedCounter
+              target={4}
+              suffix=" Core"
+              label="Industries Served"
+              detail="Oil & Gas, Chemical, Power, Instrumentation"
+              accent="blue"
+            />
+            <AnimatedCounter
+              staticDisplay="CNC & VMC"
+              label="Precision Machining"
+              detail="±0.01 mm repeatable tolerance"
+              accent="orange"
+            />
+            <AnimatedCounter
+              target={99}
+              suffix="%+"
+              label="On-Time Delivery"
+              detail="100% hydrotested before dispatch"
+              accent="blue"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Clean Quick-Directory Cards on Home Page */}
+      <section className="bg-white py-16 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="text-xs font-semibold text-[#0284B2]">
+                Explore Aster Engineering
+              </div>
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                What We Manufacture &amp; Deliver
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('about')}
+              className="text-sm font-semibold text-[#D46212] hover:text-[#B8510B] inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Read About Our Company</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {HOME_PAGE_LINKS.map((card) => (
+              <button
+                key={card.page}
+                type="button"
+                onClick={() => onNavigate(card.page)}
+                className="group text-left p-6 rounded-xl border border-slate-200 bg-[#F7FAFC] hover:bg-white hover:border-[#0284B2] transition-all flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2]"
+              >
+                <div>
+                  <div className="font-mono text-xs font-semibold text-[#D46212] tabular-nums">
+                    {card.number}.
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-semibold text-slate-900 group-hover:text-[#0284B2] transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{card.summary}</p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-slate-200/80 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284B2]">
+                  <span>{card.cta}</span>
+                  <ArrowRight
+                    className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

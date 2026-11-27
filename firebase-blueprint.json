@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer Request for Quotation (RFQ) submitted from the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "description": "Unique RFQ reference identifier (e.g. AE-RFQ-12345).",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Buyer full name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "company": {
+          "type": "string",
+          "description": "Buyer company or plant name.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Buyer work email address.",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "description": "Buyer phone or WhatsApp number.",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "category": {
+          "type": "string",
+          "description": "Product group selected by the buyer.",
+          "enum": ["Valves", "Manifolds", "Fittings & Tubes"]
+        },
+        "material": {
+          "type": "string",
+          "description": "Requested alloy or material grade.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "productSpec": {
+          "type": "string",
+          "description": "Item name, size, end connection, or pressure rating.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed project requirements and quantities.",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "description": "Workflow status of the enquiry.",
+          "enum": ["new", "reviewed", "quoted", "closed"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Internal sales notes added by Aster Engineering admin.",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the enquiry was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the enquiry was last updated."
+        }
+      },
+      "required": [
+        "referenceCode",
+        "name",
+        "company",
+        "email",
+        "phone",
+        "category",
+        "material",
+        "productSpec",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Aster Engineering administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the admin.",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "description": "Administrator role label.",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin entry was created."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Stores customer RFQ enquiries submitted via the Contact form. Public create-only with strict schema validation; admin-only read, update, and delete."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Stores authorized admin UIDs for Aster Engineering enquiry management."
+    }
+  }
+}
