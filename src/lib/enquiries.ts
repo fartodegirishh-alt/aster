@@ -83,10 +83,33 @@ export async function submitEnquiry(input: NewEnquiryInput): Promise<string> {
   const path = `enquiries/${docId}`;
   try {
     await setDoc(doc(db, 'enquiries', docId), payload);
-    return referenceCode;
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);
   }
+
+  // Trigger instant phone/WhatsApp/email notification on Vercel (best-effort, non-blocking)
+  try {
+    await fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(4000),
+      body: JSON.stringify({
+        referenceCode,
+        name: payload.name,
+        company: payload.company,
+        email: payload.email,
+        phone: payload.phone,
+        category: payload.category,
+        material: payload.material,
+        productSpec: payload.productSpec,
+        message: payload.message,
+      }),
+    });
+  } catch {
+    // Do not fail buyer confirmation if notification endpoint is unconfigured
+  }
+
+  return referenceCode;
 }
 
 export function subscribeToEnquiries(

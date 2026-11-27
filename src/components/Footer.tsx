@@ -75,10 +75,10 @@ export function Footer({ onNavigate }: FooterProps) {
               </div>
               <div>
                 <a
-                  href={`mailto:${COMPANY_CONTACT.email}`}
+                  href="mailto:astervalves@rediffmail.com"
                   className="hover:text-[#D46212] transition-colors"
                 >
-                  {COMPANY_CONTACT.email}
+                  astervalves@rediffmail.com
                 </a>
               </div>
               <div className="text-xs text-slate-500">{COMPANY_CONTACT.hours}</div>
