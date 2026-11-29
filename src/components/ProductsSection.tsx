@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, Layers } from 'lucide-react';
 import {
+  PRODUCT_CATALOGS,
   PRODUCT_CATEGORIES,
   PRODUCTS,
   type ProductCategory,
@@ -9,6 +10,9 @@ import {
 } from '../data/catalog';
 
 interface ProductsSectionProps {
+  activeCategory: ProductCategory;
+  onSelectCategory: (category: ProductCategory) => void;
+  activeSection?: string;
   selectedProductSlug?: string;
   onSelectProductSlug: (productSlug?: string) => void;
   onSelectProductForQuote: (productName: string) => void;
@@ -42,7 +46,7 @@ function ProductImage({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      className="w-full h-full object-contain bg-white p-2 transition-transform duration-300 group-hover:scale-[1.03]"
     />
   );
 }
@@ -120,43 +124,47 @@ function ProductDetailView({
                   <tbody className="divide-y divide-slate-200">
                     <tr>
                       <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500 w-44">
-                        Pressure Rating
+                        Max Working Pressure
                       </th>
                       <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums">
                         {product.pressureRating}
                       </td>
                     </tr>
+                    {product.tempRange && (
+                      <tr>
+                        <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
+                          Temperature Range
+                        </th>
+                        <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums">
+                          {product.tempRange}
+                        </td>
+                      </tr>
+                    )}
                     <tr>
                       <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                        Temperature Range
-                      </th>
-                      <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums">
-                        {product.tempRange}
-                      </td>
-                    </tr>
-                    <tr>
-                      <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                        Materials Available
+                        Body Materials
                       </th>
                       <td className="py-3 px-4 text-xs text-slate-900">{product.materials}</td>
                     </tr>
+                    {product.sizeRange && (
+                      <tr>
+                        <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
+                          Size Range
+                        </th>
+                        <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums">
+                          {product.sizeRange}
+                        </td>
+                      </tr>
+                    )}
                     <tr>
                       <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                        Size Range
-                      </th>
-                      <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums">
-                        {product.sizeRange}
-                      </td>
-                    </tr>
-                    <tr>
-                      <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                        End Connections
+                        Thread Systems / Ends
                       </th>
                       <td className="py-3 px-4 text-xs text-slate-900">{product.endConnections}</td>
                     </tr>
                     <tr>
                       <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                        Standards &amp; Testing
+                        Quality &amp; Testing
                       </th>
                       <td className="py-3 px-4 font-mono text-xs text-slate-900">
                         {product.standards}
@@ -167,9 +175,28 @@ function ProductDetailView({
               </div>
             </div>
 
+            {product.features && product.features.length > 0 && (
+              <div>
+                <h2 className="font-display text-lg font-semibold text-slate-900 mb-2.5">
+                  Features
+                </h2>
+                <ul className="space-y-2">
+                  {product.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2 text-sm text-slate-700">
+                      <Check
+                        className="w-4 h-4 text-[#0284B2] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div>
               <h2 className="font-display text-lg font-semibold text-slate-900 mb-2.5">
-                Typical Plant Applications
+                Applications
               </h2>
               <ul className="space-y-2">
                 {product.applications.map((app) => (
@@ -270,11 +297,23 @@ function ProductDetailView({
 }
 
 export function ProductsSection({
+  activeCategory,
+  onSelectCategory,
+  activeSection,
   selectedProductSlug,
   onSelectProductSlug,
   onSelectProductForQuote,
 }: ProductsSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
+  useEffect(() => {
+    if (!activeSection || selectedProductSlug) return;
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(`subsection-${activeSection}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [activeSection, activeCategory, selectedProductSlug]);
 
   const activeProduct = selectedProductSlug
     ? PRODUCTS.find((p) => p.id === selectedProductSlug)
@@ -291,10 +330,15 @@ export function ProductsSection({
     );
   }
 
-  const filteredProducts =
+  const sectionsToDisplay: Exclude<ProductCategory, 'All'>[] =
     activeCategory === 'All'
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.category === activeCategory);
+      ? (
+          PRODUCT_CATEGORIES.filter((c): c is Exclude<ProductCategory, 'All'> => c !== 'All')
+        ).filter(
+          (cat) =>
+            cat === 'Instrumentation Valves' || PRODUCTS.some((p) => p.category === cat)
+        )
+      : [activeCategory];
 
   return (
     <section
@@ -312,9 +356,8 @@ export function ProductsSection({
               Industrial Valves, Manifolds &amp; Tube Fittings
             </h1>
             <p className="mt-3 text-base text-slate-600 leading-relaxed">
-              Precision needle, ball, gate, globe, and check valves, 2-way, 3-way, and 5-way
-              manifold valves, double compression tube fittings, hydraulic fittings, condensate
-              pots, and pressure snubbers.
+              Precision instrumentation valves, manifolds, and tube fittings engineered and
+              hydrotested at our Talawade, Pune manufacturing unit.
             </p>
           </div>
 
@@ -331,7 +374,7 @@ export function ProductsSection({
                   role="tab"
                   aria-selected={isActive}
                   type="button"
-                  onClick={() => setActiveCategory(category)}
+                  onClick={() => onSelectCategory(category)}
                   className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2] ${
                     isActive
                       ? 'bg-[#0284B2] text-white'
@@ -345,95 +388,206 @@ export function ProductsSection({
           </div>
         </div>
 
-        {/* Clean, Easy-to-Scan Product Cards with Crawlable Links */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredProducts.map((product) => (
-            <motion.article
-              key={product.id}
-              layout
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="group flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-sky-300 hover:shadow-sm transition-all"
-            >
-              <a
-                href={`/products/${product.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSelectProductSlug(product.id);
-                }}
-                className="aspect-[4/3] bg-slate-100 overflow-hidden relative block"
-              >
-                <ProductImage
-                  src={product.image}
-                  alt={product.imageAlt}
-                  category={product.category}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white">
-                  <span className="font-mono text-slate-100">{product.code}</span>
-                  <span className="font-medium text-orange-300">{product.category}</span>
-                </div>
-              </a>
+        {/* Category & Subsection Blocks */}
+        <div className="mt-10 space-y-12">
+          {sectionsToDisplay.map((sectionCategory) => {
+            const catalogMeta = PRODUCT_CATALOGS.find((c) => c.id === sectionCategory);
+            const categoryProducts = PRODUCTS.filter((p) => p.category === sectionCategory);
+            const definedSections = catalogMeta?.sections ?? [];
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <h2 className="font-display text-lg font-semibold text-slate-900 leading-snug">
+            const renderProductCard = (product: ProductItem) => (
+              <motion.article
+                key={product.id}
+                layout
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="group flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-[#0284B2] hover:shadow-md transition-all min-h-[390px]"
+              >
+                <a
+                  href={`/products/${product.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectProductSlug(product.id);
+                  }}
+                  className="h-52 w-full bg-white border-b border-slate-100 overflow-hidden relative block shrink-0"
+                >
+                  <ProductImage
+                    src={product.image}
+                    alt={product.imageAlt}
+                    category={product.category}
+                  />
+                </a>
+
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                      <span className="font-mono font-semibold text-[#D46212]">{product.code}</span>
+                      <span className="font-medium text-[#0284B2] truncate">
+                        {product.category}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-1.5 font-display text-lg font-bold text-slate-900 leading-snug">
+                      <a
+                        href={`/products/${product.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onSelectProductSlug(product.id);
+                        }}
+                        className="hover:text-[#0284B2] transition-colors"
+                      >
+                        {product.name}
+                      </a>
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">
+                      {product.summary}
+                    </p>
+
+                    <div className="mt-3.5 pt-3 border-t border-slate-100 space-y-1 text-xs text-slate-600">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-slate-400 shrink-0">Pressure</span>
+                        <span className="font-mono text-slate-800 text-right tabular-nums truncate">
+                          {product.pressureRating}
+                        </span>
+                      </div>
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-slate-400 shrink-0">Materials</span>
+                        <span className="text-slate-800 text-right truncate max-w-[200px]">
+                          {product.materials}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                     <a
                       href={`/products/${product.id}`}
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectProductSlug(product.id);
                       }}
-                      className="hover:text-[#0284B2] transition-colors"
+                      className="text-xs font-semibold text-[#0284B2] hover:text-[#03698E] transition-colors py-1.5"
                     >
-                      {product.name}
+                      View Full Specs
                     </a>
-                  </h2>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    {product.summary}
-                  </p>
-
-                  {/* Simple 2-line quick info */}
-                  <div className="mt-4 pt-3.5 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-slate-400">Pressure</span>
-                      <span className="font-mono text-slate-800 text-right tabular-nums truncate">
-                        {product.pressureRating}
-                      </span>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-slate-400">Materials</span>
-                      <span className="text-slate-800 text-right truncate max-w-[160px]">
-                        {product.materials}
-                      </span>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onSelectProductForQuote(product.name)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#D46212] hover:bg-[#B8510B] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <span>Get Quote</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
+              </motion.article>
+            );
 
-                <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <a
-                    href={`/products/${product.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onSelectProductSlug(product.id);
-                    }}
-                    className="text-xs font-semibold text-[#0284B2] hover:text-[#03698E] transition-colors py-1.5"
-                  >
-                    Specs
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => onSelectProductForQuote(product.name)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#D46212] hover:bg-[#B8510B] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>Get Quote</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+            return (
+              <div key={sectionCategory} aria-labelledby={`section-${sectionCategory}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-slate-200">
+                  <div>
+                    <div className="text-xs font-semibold text-[#0284B2]">Product Catalog</div>
+                    <h2
+                      id={`section-${sectionCategory}`}
+                      className="mt-1 font-display text-2xl font-bold text-slate-900 tracking-tight"
+                    >
+                      {sectionCategory}
+                    </h2>
+                  </div>
+                  <span className="font-mono text-xs text-slate-500 tabular-nums">
+                    {categoryProducts.length}{' '}
+                    {categoryProducts.length === 1 ? 'Product' : 'Products'}
+                  </span>
                 </div>
+
+                {definedSections.length > 0 ? (
+                  <div className="mt-8 space-y-10">
+                    {definedSections.map((sub) => {
+                      const subProducts = categoryProducts.filter((p) => p.section === sub.id);
+                      return (
+                        <div
+                          key={sub.id}
+                          id={`subsection-${sub.id}`}
+                          className="scroll-mt-28 rounded-xl border border-slate-200 bg-white/80 p-6 sm:p-7"
+                        >
+                          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-slate-200">
+                            <div>
+                              <div className="text-xs font-semibold text-[#D46212]">
+                                {sectionCategory}
+                              </div>
+                              <h3 className="mt-0.5 font-display text-xl font-bold text-slate-900 tracking-tight">
+                                {sub.label}
+                              </h3>
+                              {sub.description && (
+                                <p className="mt-1 text-sm text-slate-600">{sub.description}</p>
+                              )}
+                            </div>
+                            <span className="font-mono text-xs text-slate-500 tabular-nums">
+                              {subProducts.length}{' '}
+                              {subProducts.length === 1 ? 'Product' : 'Products'}
+                            </span>
+                          </div>
+
+                          {subProducts.length > 0 ? (
+                            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                              {subProducts.map(renderProductCard)}
+                            </div>
+                          ) : (
+                            <div className="mt-6 rounded-lg border border-dashed border-slate-300 bg-[#F7FAFC] p-8 text-center">
+                              <Layers
+                                className="w-6 h-6 text-[#0284B2] mx-auto mb-2"
+                                aria-hidden="true"
+                              />
+                              <h4 className="font-display text-base font-semibold text-slate-900">
+                                {sub.label} Range Ready for Products
+                              </h4>
+                              <p className="mt-1 text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                                Our {sub.label} catalog items are being added here. Request specs or
+                                pricing directly from our Talawade, Pune desk.
+                              </p>
+                              <button
+                                type="button"
+                                onClick={() => onSelectProductForQuote(sub.label)}
+                                className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#D46212] hover:bg-[#B8510B] rounded-md transition-colors cursor-pointer"
+                              >
+                                <span>Request {sub.label} Quote</span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : categoryProducts.length > 0 ? (
+                  <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {categoryProducts.map(renderProductCard)}
+                  </div>
+                ) : (
+                  <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+                    <Layers className="w-7 h-7 text-[#0284B2] mx-auto mb-2.5" aria-hidden="true" />
+                    <h3 className="font-display text-lg font-semibold text-slate-900">
+                      {sectionCategory} Lineup Coming Soon
+                    </h3>
+                    <p className="mt-1.5 text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                      Products for the {sectionCategory} catalog are being added now. Contact our
+                      Talawade, Pune engineering desk for immediate specifications or quotations.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => onSelectProductForQuote(sectionCategory)}
+                      className="mt-5 inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#D46212] hover:bg-[#B8510B] rounded-md transition-colors cursor-pointer"
+                    >
+                      <span>Request a Quote</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               </div>
-            </motion.article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

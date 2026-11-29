@@ -19,3 +19,5 @@
 10. **Email Spoofing Without Verification**: Token with `email: 'fartodegirish@gmail.com'` and `email_verified: false` reads `/enquiries` -> DENIED.
 11. **Admin Mutating Immutable Buyer Fields**: Admin updates `name` or `createdAt` on an existing enquiry -> DENIED.
 12. **Unauthenticated Delete**: Unauthenticated `delete` on `/enquiries/{id}` -> DENIED.
+13. **Portal Access Tampering**: Non-owner signed-in user reads or writes `/admin_settings/portal_access` or appends an unbounded array (>10 emails) -> DENIED.
+

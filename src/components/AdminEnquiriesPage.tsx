@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   GoogleAuthProvider,
   onAuthStateChanged,
@@ -15,10 +15,15 @@ import {
   Search,
   ShieldAlert,
   Trash2,
+  UserPlus,
+  Users,
+  X,
 } from 'lucide-react';
 import { auth, OWNER_ADMIN_EMAIL } from '../lib/firebase';
 import {
+  checkPortalAccess,
   deleteEnquiryRecord,
+  savePortalAllowedEmails,
   subscribeToEnquiries,
   updateEnquiryWorkflow,
   type EnquiryRecord,
@@ -34,6 +39,8 @@ const STATUS_LABELS: Record<EnquiryStatus, string> = {
   closed: 'Closed',
 };
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function formatDate(record: EnquiryRecord): string {
   if (!record.createdAt) return 'Just now';
   return record.createdAt.toDate().toLocaleString('en-IN', {
@@ -48,7 +55,18 @@ function formatDate(record: EnquiryRecord): string {
 export function AdminEnquiriesPage() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [checkingAccess, setCheckingAccess] = useState(false);
+  const [isAuthorizedAdmin, setIsAuthorizedAdmin] = useState(false);
+  const [allowedEmails, setAllowedEmails] = useState<string[]>([]);
   const [authError, setAuthError] = useState<string | null>(null);
+
+  const [showAccountsPanel, setShowAccountsPanel] = useState(false);
+  const [newAccountEmail, setNewAccountEmail] = useState('');
+  const [savingAccounts, setSavingAccounts] = useState(false);
+  const [accountFeedback, setAccountFeedback] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
 
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
   const [loadingData, setLoadingData] = useState(false);
@@ -59,6 +77,10 @@ export function AdminEnquiriesPage() {
   const [editingNotes, setEditingNotes] = useState<Record<string, string>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
 
+  const isPrimaryOwner =
+    Boolean(user?.emailVerified) &&
+    user?.email?.toLowerCase() === OWNER_ADMIN_EMAIL.toLowerCase();
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -67,12 +89,40 @@ export function AdminEnquiriesPage() {
     return () => unsubscribe();
   }, []);
 
-  const isAuthorizedAdmin =
-    Boolean(user?.emailVerified) &&
-    user?.email?.toLowerCase() === OWNER_ADMIN_EMAIL.toLowerCase();
+  useEffect(() => {
+    let cancelled = false;
+    if (!authReady) return;
+
+    if (!user || !user.emailVerified || !user.email) {
+      setIsAuthorizedAdmin(false);
+      setAllowedEmails([]);
+      setCheckingAccess(false);
+      return;
+    }
+
+    setCheckingAccess(true);
+    void checkPortalAccess(user.email)
+      .then((res) => {
+        if (cancelled) return;
+        setIsAuthorizedAdmin(res.authorized);
+        setAllowedEmails(res.allowedEmails);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setIsAuthorizedAdmin(false);
+        setDataError(err instanceof Error ? err.message : 'Could not verify portal access.');
+      })
+      .finally(() => {
+        if (!cancelled) setCheckingAccess(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [authReady, user]);
 
   useEffect(() => {
-    if (!authReady || !isAuthorizedAdmin) {
+    if (!authReady || checkingAccess || !isAuthorizedAdmin) {
       setEnquiries([]);
       return;
     }
@@ -91,12 +141,13 @@ export function AdminEnquiriesPage() {
     );
 
     return () => unsubscribe();
-  }, [authReady, isAuthorizedAdmin]);
+  }, [authReady, checkingAccess, isAuthorizedAdmin]);
 
   const handleGoogleSignIn = async () => {
     setAuthError(null);
     try {
       const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
       await signInWithPopup(auth, provider);
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Sign-in could not be completed.');
@@ -105,6 +156,75 @@ export function AdminEnquiriesPage() {
 
   const handleSignOut = async () => {
     await signOut(auth);
+  };
+
+  const handleAddAccount = async (e: FormEvent) => {
+    e.preventDefault();
+    setAccountFeedback(null);
+    const candidate = newAccountEmail.trim().toLowerCase();
+
+    if (!EMAIL_REGEX.test(candidate)) {
+      setAccountFeedback({ type: 'error', text: 'Please enter a valid Google email address.' });
+      return;
+    }
+    if (candidate === OWNER_ADMIN_EMAIL.toLowerCase()) {
+      setAccountFeedback({
+        type: 'error',
+        text: `${OWNER_ADMIN_EMAIL} is already the primary owner account.`,
+      });
+      return;
+    }
+    if (allowedEmails.includes(candidate)) {
+      setAccountFeedback({ type: 'error', text: 'This email account already has portal access.' });
+      return;
+    }
+    if (allowedEmails.length >= 10) {
+      setAccountFeedback({
+        type: 'error',
+        text: 'Maximum of 10 additional accounts reached. Remove one before adding another.',
+      });
+      return;
+    }
+
+    setSavingAccounts(true);
+    try {
+      const updated = await savePortalAllowedEmails([...allowedEmails, candidate]);
+      setAllowedEmails(updated);
+      setNewAccountEmail('');
+      setAccountFeedback({
+        type: 'success',
+        text: `${candidate} added. That Google account can now sign in to this portal.`,
+      });
+    } catch (err) {
+      setAccountFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Could not update portal accounts.',
+      });
+    } finally {
+      setSavingAccounts(false);
+    }
+  };
+
+  const handleRemoveAccount = async (emailToRemove: string) => {
+    setAccountFeedback(null);
+    setSavingAccounts(true);
+    try {
+      const updated = await savePortalAllowedEmails(
+        allowedEmails.filter((email) => email !== emailToRemove)
+      );
+      setAllowedEmails(updated);
+      setAccountFeedback({
+        type: 'success',
+        text: `Removed access for ${emailToRemove}.`,
+      });
+    } catch (err) {
+      setAccountFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Could not remove account.',
+      });
+    } finally {
+      setSavingAccounts(false);
+    }
   };
 
   const filteredEnquiries = useMemo(() => {
@@ -212,7 +332,7 @@ export function AdminEnquiriesPage() {
     URL.revokeObjectURL(url);
   };
 
-  if (!authReady) {
+  if (!authReady || checkingAccess) {
     return (
       <section className="bg-[#F7FAFC] py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center text-sm text-slate-500">
@@ -235,7 +355,7 @@ export function AdminEnquiriesPage() {
                 Sales Enquiries Portal
               </h1>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Sign in with your authorized Google account to view, respond to, and export all
+                Sign in with an authorized Google account to view, respond to, and export all
                 customer quotation requests saved in the database.
               </p>
             </div>
@@ -273,16 +393,28 @@ export function AdminEnquiriesPage() {
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
               Signed in as <span className="font-medium text-slate-900">{user.email}</span>. Only
-              the authorized Aster Engineering administrator account can view customer enquiries.
+              authorized Aster Engineering accounts can view customer enquiries. Ask the primary
+              owner ({OWNER_ADMIN_EMAIL}) to add your email under Portal Accounts, or switch to an
+              authorized Google account.
             </p>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Sign Out</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#D46212] hover:bg-[#B8510B] text-xs font-semibold text-white cursor-pointer"
+              >
+                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Switch Google Account</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Sign Out</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -304,6 +436,20 @@ export function AdminEnquiriesPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {isPrimaryOwner && (
+              <button
+                type="button"
+                onClick={() => setShowAccountsPanel((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md border transition-colors cursor-pointer ${
+                  showAccountsPanel
+                    ? 'bg-[#0284B2] text-white border-[#0284B2]'
+                    : 'bg-white text-[#0284B2] border-sky-200 hover:border-[#0284B2]'
+                }`}
+              >
+                <Users className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Manage Accounts ({allowedEmails.length + 1})</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={handleExportCsv}
@@ -315,6 +461,14 @@ export function AdminEnquiriesPage() {
             </button>
             <button
               type="button"
+              onClick={handleGoogleSignIn}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md transition-colors cursor-pointer"
+            >
+              <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Switch Account</span>
+            </button>
+            <button
+              type="button"
               onClick={handleSignOut}
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md transition-colors cursor-pointer"
             >
@@ -323,6 +477,95 @@ export function AdminEnquiriesPage() {
             </button>
           </div>
         </div>
+
+        {/* Owner-Only Portal Access Management Panel */}
+        {isPrimaryOwner && showAccountsPanel && (
+          <div className="rounded-xl border border-sky-200 bg-white p-6 space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+              <div>
+                <h2 className="font-display text-lg font-semibold text-slate-900">
+                  Authorized Portal Google Accounts
+                </h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Add additional Google email accounts (up to 10) so team members can sign in with
+                  Google and manage customer enquiries.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAccountsPanel(false)}
+                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md cursor-pointer"
+                aria-label="Close portal accounts panel"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleAddAccount} className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                value={newAccountEmail}
+                onChange={(e) => setNewAccountEmail(e.target.value)}
+                placeholder="Enter Google email to add (e.g. astervalves@gmail.com)"
+                className="flex-1 rounded-md border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0284B2]"
+              />
+              <button
+                type="submit"
+                disabled={savingAccounts}
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-md bg-[#D46212] hover:bg-[#B8510B] text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              >
+                <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{savingAccounts ? 'Saving...' : 'Add Google Account'}</span>
+              </button>
+            </form>
+
+            {accountFeedback && (
+              <div
+                className={`rounded-md p-3 text-xs border ${
+                  accountFeedback.type === 'success'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-red-50 border-red-200 text-red-700'
+                }`}
+              >
+                {accountFeedback.text}
+              </div>
+            )}
+
+            <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg">
+              <div className="px-4 py-3 flex items-center justify-between gap-4 bg-[#F7FAFC]">
+                <div>
+                  <div className="text-sm font-medium text-slate-900">{OWNER_ADMIN_EMAIL}</div>
+                  <div className="text-xs text-slate-500">Primary Owner · Always Authorized</div>
+                </div>
+              </div>
+
+              {allowedEmails.length === 0 ? (
+                <div className="px-4 py-3 text-xs text-slate-500">
+                  No additional Google accounts added yet. Use the field above to add one.
+                </div>
+              ) : (
+                allowedEmails.map((email) => (
+                  <div key={email} className="px-4 py-3 flex items-center justify-between gap-4">
+                    <div>
+                      <div className="text-sm font-medium text-slate-900">{email}</div>
+                      <div className="text-xs text-[#0284B2]">
+                        Authorized Sales Portal Account
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={savingAccounts}
+                      onClick={() => void handleRemoveAccount(email)}
+                      className="text-xs font-semibold text-red-600 hover:text-red-700 px-2.5 py-1 rounded hover:bg-red-50 transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Summary Counters */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">

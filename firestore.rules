@@ -23,13 +23,27 @@ service cloud.firestore {
     }
 
     function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isPrimaryOwner() {
+      return isVerifiedUser() && request.auth.token.email.lower() == 'fartodegirish@gmail.com';
+    }
+
+    function isPortalAccessListed() {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/admin_settings/portal_access)
+        && request.auth.token.email.lower() in get(/databases/$(database)/documents/admin_settings/portal_access).data.allowedEmails;
     }
 
     function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'fartodegirish@gmail.com' ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      return isPrimaryOwner() || (
+        isVerifiedUser() && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+          isPortalAccessListed()
+        )
       );
     }
 
@@ -106,6 +120,18 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidPortalAccess(data) {
+      return data.keys().hasAll(['allowedEmails', 'updatedAt'])
+        && data.keys().hasOnly(['allowedEmails', 'updatedAt'])
+        && data.allowedEmails is list
+        && data.allowedEmails.size() <= 10
+        && (
+          data.allowedEmails.size() == 0 ||
+          (data.allowedEmails[0] is string && data.allowedEmails[0].size() >= 3 && data.allowedEmails[0].size() <= 150)
+        )
+        && data.updatedAt is timestamp;
+    }
+
     // Connection health check endpoint (read-only single doc)
     match /test/connection {
       allow get: if true;
@@ -154,6 +180,22 @@ service cloud.firestore {
         && isAdmin();
       allow update: if false;
       allow delete: if isVerifiedUser() && isValidId(adminId) && isAdmin();
+    }
+
+    // Portal access list: owner-managed allowlist of additional Sales Enquiries Portal emails
+    match /admin_settings/{settingId} {
+      allow get: if isVerifiedUser()
+        && isValidId(settingId)
+        && settingId == 'portal_access'
+        && (isPrimaryOwner() || (resource != null && request.auth.token.email.lower() in existing().data.allowedEmails));
+      allow list: if false;
+      allow create, update: if isVerifiedUser()
+        && isValidId(settingId)
+        && settingId == 'portal_access'
+        && isValidPortalAccess(incoming())
+        && incoming().updatedAt == request.time
+        && isPrimaryOwner();
+      allow delete: if false;
     }
   }
 }

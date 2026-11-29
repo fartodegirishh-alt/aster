@@ -11,7 +11,7 @@ import { ContactSection } from './components/ContactSection';
 import { AdminEnquiriesPage } from './components/AdminEnquiriesPage';
 import { Footer } from './components/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { PRODUCTS } from './data/catalog';
+import { PRODUCTS, type ProductCategory } from './data/catalog';
 import { applySeoForRoute, getRouteMeta, type RouteId, type RouteState } from './lib/seo';
 
 const VALID_PAGES: RouteId[] = ['home', 'about', 'products', 'industries', 'why-us', 'contact', 'admin'];
@@ -53,6 +53,8 @@ function getPathForRoute(route: RouteState): string {
 
 export default function App() {
   const [route, setRoute] = useState<RouteState>(() => parseRouteFromLocation());
+  const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('All');
+  const [selectedSection, setSelectedSection] = useState<string | undefined>(undefined);
   const [preselectedProduct, setPreselectedProduct] = useState<string>('');
 
   useEffect(() => {
@@ -70,7 +72,20 @@ export default function App() {
 
   const navigateToPage = useCallback(
     (pageId: RouteId) => {
+      if (pageId === 'products') {
+        setSelectedCategory('All');
+        setSelectedSection(undefined);
+      }
       navigateToRoute({ page: pageId });
+    },
+    [navigateToRoute]
+  );
+
+  const navigateToCatalog = useCallback(
+    (category: ProductCategory, sectionId?: string) => {
+      setSelectedCategory(category);
+      setSelectedSection(sectionId);
+      navigateToRoute({ page: 'products' });
     },
     [navigateToRoute]
   );
@@ -111,7 +126,12 @@ export default function App() {
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen flex flex-col bg-[#F7FAFC]">
-          <Navbar activePage={navHighlightPage} onNavigate={navigateToPage} />
+          <Navbar
+            activePage={navHighlightPage}
+            activeCategory={selectedCategory}
+            onNavigate={navigateToPage}
+            onSelectCatalog={navigateToCatalog}
+          />
 
           <main className="flex-1">
             {activePage !== 'home' && (
@@ -175,6 +195,12 @@ export default function App() {
 
                 {activePage === 'products' && (
                   <ProductsSection
+                    activeCategory={selectedCategory}
+                    onSelectCategory={(cat) => {
+                      setSelectedCategory(cat);
+                      setSelectedSection(undefined);
+                    }}
+                    activeSection={selectedSection}
                     selectedProductSlug={route.productSlug}
                     onSelectProductSlug={navigateToProduct}
                     onSelectProductForQuote={handleRequestQuoteWithItem}

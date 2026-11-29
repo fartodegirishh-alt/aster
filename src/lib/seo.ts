@@ -227,16 +227,24 @@ export function applySeoForRoute(route: RouteState): PageMetaConfig {
           name: 'Pressure Rating',
           value: product.pressureRating,
         },
-        {
-          '@type': 'PropertyValue',
-          name: 'Temperature Range',
-          value: product.tempRange,
-        },
-        {
-          '@type': 'PropertyValue',
-          name: 'Size Range',
-          value: product.sizeRange,
-        },
+        ...(product.tempRange
+          ? [
+              {
+                '@type': 'PropertyValue',
+                name: 'Temperature Range',
+                value: product.tempRange,
+              },
+            ]
+          : []),
+        ...(product.sizeRange
+          ? [
+              {
+                '@type': 'PropertyValue',
+                name: 'Size Range',
+                value: product.sizeRange,
+              },
+            ]
+          : []),
         {
           '@type': 'PropertyValue',
           name: 'End Connections',
@@ -249,7 +257,7 @@ export function applySeoForRoute(route: RouteState): PageMetaConfig {
         },
       ],
     });
-  } else if (route.page === 'products') {
+  } else if (route.page === 'products' && PRODUCTS.length > 0) {
     graph.push({
       '@context': 'https://schema.org',
       '@type': 'ItemList',

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { ArrowRight, ArrowUpRight, FileText, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileText, Phone, ShieldCheck } from 'lucide-react';
 import { INDUSTRIES, MEDIA_ASSETS, PRODUCTS, TESTIMONIALS } from '../data/catalog';
 import { TeamSection } from './TeamSection';
 
@@ -135,7 +135,7 @@ function FeaturedProductCard({
           e.preventDefault();
           onOpenProduct(product.id);
         }}
-        className="aspect-[4/3] w-full bg-slate-100 border-b border-slate-200 overflow-hidden block"
+        className="aspect-[4/3] w-full bg-white border-b border-slate-200 overflow-hidden block"
       >
         {!failed ? (
           <img
@@ -145,7 +145,7 @@ function FeaturedProductCard({
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain bg-white p-2"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-slate-100 text-slate-600">
@@ -230,7 +230,8 @@ export function HeroSection({
 }: HeroSectionProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const [facilityImgFailed, setFacilityImgFailed] = useState(false);
-  const featuredProducts = PRODUCTS.filter((p) => FEATURED_PRODUCT_IDS.includes(p.id));
+  const matchedFeatured = PRODUCTS.filter((p) => FEATURED_PRODUCT_IDS.includes(p.id));
+  const featuredProducts = matchedFeatured.length > 0 ? matchedFeatured : PRODUCTS.slice(0, 4);
   const leadTestimonial = TESTIMONIALS[0];
 
   return (
@@ -265,7 +266,7 @@ export function HeroSection({
               >
                 <span className="text-[#0284B2] font-semibold">Talawade, Pune</span>
                 <span aria-hidden="true">·</span>
-                <span>Valves, Manifolds &amp; Tube Fittings</span>
+                <span className="text-slate-700 font-semibold">ISO 9001:2015 Certified</span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">Since 2006</span>
               </motion.div>
@@ -418,9 +419,40 @@ export function HeroSection({
         </div>
       </section>
 
-      {/* Clean Quick-Directory Cards on Home Page */}
+      {/* Clean Quick-Directory Cards & ISO 9001:2015 Certification on Home Page */}
       <section className="bg-white py-16 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="mb-12 rounded-xl border border-sky-200 bg-[#F2F7FA] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="flex items-start gap-4 max-w-3xl">
+              <div className="w-11 h-11 rounded-lg bg-white border border-sky-200 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-6 h-6 text-[#D46212]" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="text-xs font-semibold text-[#0284B2] tabular-nums">
+                  Quality Management System · Verified Standards
+                </div>
+                <h2 className="mt-1 font-display text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                  ISO 9001:2015 Certified
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                  Aster Engineering operates under an ISO 9001:2015 certified quality management
+                  system covering precision CNC machining, calibrated thread verification, and 100%
+                  hydrostatic pressure testing. Every valve, manifold, and fitting is supplied with
+                  consistent dimensional control and traceable material records.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('why-us')}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#0284B2] bg-white hover:bg-sky-50 border border-sky-200 hover:border-[#0284B2] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start md:self-center"
+            >
+              <span>View QA Standards</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-xs font-semibold text-[#0284B2]">
@@ -472,45 +504,47 @@ export function HeroSection({
       </section>
 
       {/* Featured Product Showcase on Home Page */}
-      <section className="bg-[#F2F7FA] py-16 lg:py-20 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-            <div className="max-w-2xl">
-              <div className="text-xs font-semibold text-[#0284B2]">
-                Core Product Range
+      {featuredProducts.length > 0 && (
+        <section className="bg-[#F2F7FA] py-16 lg:py-20 border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+              <div className="max-w-2xl">
+                <div className="text-xs font-semibold text-[#0284B2]">
+                  Core Product Range
+                </div>
+                <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight text-balance">
+                  Instrumentation Valves, Manifolds &amp; Fittings
+                </h2>
+                <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  CNC-machined from certified SS 316, brass, and special alloys for leak-tight
+                  process control up to 10,000 PSI.
+                </p>
               </div>
-              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight text-balance">
-                Instrumentation Valves, Manifolds &amp; Fittings
-              </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-                CNC-machined from certified SS 316, brass, and special alloys for leak-tight
-                process control up to 10,000 PSI.
-              </p>
+              <button
+                type="button"
+                onClick={() => onNavigate('products')}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#0284B2] hover:bg-[#03698E] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>View Full Product Catalog</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('products')}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#0284B2] hover:bg-[#03698E] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>View Full Product Catalog</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((product) => (
-              <FeaturedProductCard
-                key={product.id}
-                product={product}
-                onOpenProduct={(slug) =>
-                  onSelectProductSlug ? onSelectProductSlug(slug) : onNavigate('products')
-                }
-                onRequestQuote={onRequestQuote}
-              />
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredProducts.map((product) => (
+                <FeaturedProductCard
+                  key={product.id}
+                  product={product}
+                  onOpenProduct={(slug) =>
+                    onSelectProductSlug ? onSelectProductSlug(slug) : onNavigate('products')
+                  }
+                  onRequestQuote={onRequestQuote}
+                />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Our Team Section (4-Slot Portrait Photo Template) */}
       <TeamSection />

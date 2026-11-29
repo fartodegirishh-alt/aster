@@ -9,8 +9,10 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { COMPANY_CONTACT, PRODUCT_CATEGORIES } from '../data/catalog';
+import { COMPANY_CONTACT } from '../data/catalog';
 import { submitEnquiry, type EnquiryCategory } from '../lib/enquiries';
+
+const ENQUIRY_CATEGORIES: EnquiryCategory[] = ['Valves', 'Manifolds', 'Fittings & Tubes'];
 
 interface ContactSectionProps {
   preselectedProduct: string;
@@ -171,16 +173,22 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                   <div className="text-xs text-slate-500">Phone &amp; Sales Desk</div>
                   <div className="mt-0.5 flex flex-col gap-1 text-sm font-medium tabular-nums">
                     <a
-                      href={`tel:${COMPANY_CONTACT.phonePrimary.replace(/\s+/g, '')}`}
+                      href="tel:+918446095921"
                       className="text-slate-900 hover:text-[#D46212] transition-colors"
                     >
-                      {COMPANY_CONTACT.phonePrimary} (Office)
+                      +91 8446095921 (Office)
                     </a>
                     <a
                       href="tel:+919881233606"
                       className="text-slate-900 hover:text-[#D46212] transition-colors"
                     >
                       +91 9881233606 (Sales &amp; Dispatch)
+                    </a>
+                    <a
+                      href="tel:+919822146329"
+                      className="text-slate-900 hover:text-[#D46212] transition-colors"
+                    >
+                      +91 9822146329
                     </a>
                   </div>
                 </div>
@@ -190,12 +198,20 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                 <Mail className="w-5 h-5 text-[#D46212] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <div className="text-xs text-slate-500">RFQ Email</div>
-                  <a
-                    href="mailto:astervalves@rediffmail.com"
-                    className="mt-0.5 block text-sm font-medium text-slate-900 hover:text-[#D46212] transition-colors"
-                  >
-                    astervalves@rediffmail.com
-                  </a>
+                  <div className="mt-0.5 flex flex-col gap-1 text-sm font-medium">
+                    <a
+                      href="mailto:astervalves@rediffmail.com"
+                      className="text-slate-900 hover:text-[#D46212] transition-colors"
+                    >
+                      astervalves@rediffmail.com
+                    </a>
+                    <a
+                      href="mailto:astervalves@yahoo.com"
+                      className="text-slate-900 hover:text-[#D46212] transition-colors"
+                    >
+                      astervalves@yahoo.com
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -204,7 +220,7 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                 <div>
                   <div className="text-xs text-slate-500">Working Hours</div>
                   <div className="mt-0.5 text-sm font-medium text-slate-900 tabular-nums">
-                    {COMPANY_CONTACT.hours}
+                    Sun – Sat · 09:00 AM – 08:00 PM · Thursday Closed
                   </div>
                 </div>
               </div>
@@ -404,7 +420,7 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                         }
                         className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284B2] focus:border-[#0284B2]"
                       >
-                        {PRODUCT_CATEGORIES.filter((c) => c !== 'All').map((cat) => (
+                        {ENQUIRY_CATEGORIES.map((cat) => (
                           <option key={cat} value={cat}>
                             {cat}
                           </option>

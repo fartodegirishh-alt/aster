@@ -121,6 +121,23 @@
         }
       },
       "required": ["email", "role", "createdAt"]
+    },
+    "PortalAccess": {
+      "title": "PortalAccess",
+      "description": "Authorized Google account emails allowed to access the Sales Enquiries Portal.",
+      "type": "object",
+      "properties": {
+        "allowedEmails": {
+          "type": "array",
+          "description": "Bounded list (max 10) of lowercase verified Google email addresses granted Sales Enquiries Portal access."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when portal access list was updated."
+        }
+      },
+      "required": ["allowedEmails", "updatedAt"]
     }
   },
   "firestore": {
@@ -131,6 +148,10 @@
     "/admins/{adminId}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Stores authorized admin UIDs for Aster Engineering enquiry management."
+    },
+    "/admin_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PortalAccess" },
+      "description": "Stores portal_access configuration containing bounded allowedEmails managed exclusively by the primary owner."
     }
   }
 }

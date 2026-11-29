@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDocFromServer,
   onSnapshot,
   orderBy,
   query,
@@ -10,7 +11,7 @@ import {
   Timestamp,
   updateDoc,
 } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from './firebase';
+import { db, handleFirestoreError, OperationType, OWNER_ADMIN_EMAIL } from './firebase';
 
 export type EnquiryStatus = 'new' | 'reviewed' | 'quoted' | 'closed';
 export type EnquiryCategory = 'Valves' | 'Manifolds' | 'Fittings & Tubes';
@@ -178,3 +179,52 @@ export async function deleteEnquiryRecord(id: string): Promise<void> {
     handleFirestoreError(error, OperationType.DELETE, path);
   }
 }
+
+export async function checkPortalAccess(
+  userEmail: string
+): Promise<{ authorized: boolean; allowedEmails: string[] }> {
+  const normalized = userEmail.trim().toLowerCase();
+  const isOwner = normalized === OWNER_ADMIN_EMAIL.toLowerCase();
+  const path = 'admin_settings/portal_access';
+
+  try {
+    const snap = await getDocFromServer(doc(db, 'admin_settings', 'portal_access'));
+    const rawEmails: unknown[] =
+      snap.exists() && Array.isArray(snap.data().allowedEmails) ? snap.data().allowedEmails : [];
+    const allowedEmails = rawEmails
+      .filter((item): item is string => typeof item === 'string')
+      .map((e) => e.trim().toLowerCase());
+    return {
+      authorized: isOwner || allowedEmails.includes(normalized),
+      allowedEmails,
+    };
+  } catch (error) {
+    if (isOwner) {
+      handleFirestoreError(error, OperationType.GET, path);
+    }
+    return { authorized: false, allowedEmails: [] };
+  }
+}
+
+export async function savePortalAllowedEmails(emails: string[]): Promise<string[]> {
+  const path = 'admin_settings/portal_access';
+  const ownerLower = OWNER_ADMIN_EMAIL.toLowerCase();
+  const cleaned = Array.from(
+    new Set(
+      emails
+        .map((e) => sanitizeString(e, 150).toLowerCase())
+        .filter((e) => EMAIL_REGEX.test(e) && e !== ownerLower)
+    )
+  ).slice(0, 10);
+
+  try {
+    await setDoc(doc(db, 'admin_settings', 'portal_access'), {
+      allowedEmails: cleaned,
+      updatedAt: serverTimestamp(),
+    });
+    return cleaned;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+

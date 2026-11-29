@@ -1,4 +1,4 @@
-import { COMPANY_CONTACT, MEDIA_ASSETS } from '../data/catalog';
+import { COMPANY_CONTACT, MEDIA_ASSETS, PRODUCTS } from '../data/catalog';
 import type { PageId } from './HeroSection';
 
 interface FooterProps {
@@ -15,14 +15,10 @@ const FOOTER_LINKS: { id: PageId; label: string }[] = [
   { id: 'contact', label: 'Contact Us' },
 ];
 
-const FOOTER_PRODUCT_LINKS: { slug: string; label: string }[] = [
-  { slug: 'needle-valves', label: 'Needle Valves' },
-  { slug: 'ball-valves', label: 'Ball Valves' },
-  { slug: 'gate-valves', label: 'Gate & Globe Valves' },
-  { slug: 'five-way-manifolds', label: '2 / 3 / 5-Way Manifolds' },
-  { slug: 'double-compression-tube-fittings', label: 'Double Compression Tube Fittings' },
-  { slug: 'condensate-pots', label: 'Condensate Pots & Snubbers' },
-];
+const FOOTER_PRODUCT_LINKS = PRODUCTS.slice(0, 6).map((p) => ({
+  slug: p.id,
+  label: p.name,
+}));
 
 export function Footer({ onNavigate, onSelectProductSlug }: FooterProps) {
   return (
@@ -77,20 +73,35 @@ export function Footer({ onNavigate, onSelectProductSlug }: FooterProps) {
           <div className="md:col-span-3 space-y-2.5">
             <div className="text-xs font-semibold text-slate-900">Key Products</div>
             <ul className="space-y-2 text-sm">
-              {FOOTER_PRODUCT_LINKS.map((item) => (
-                <li key={item.slug}>
+              {FOOTER_PRODUCT_LINKS.length > 0 ? (
+                FOOTER_PRODUCT_LINKS.map((item) => (
+                  <li key={item.slug}>
+                    <a
+                      href={`/products/${item.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectProductSlug(item.slug);
+                      }}
+                      className="hover:text-[#D46212] transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              ) : (
+                <li>
                   <a
-                    href={`/products/${item.slug}`}
+                    href="/products"
                     onClick={(e) => {
                       e.preventDefault();
-                      onSelectProductSlug(item.slug);
+                      onNavigate('products');
                     }}
                     className="hover:text-[#D46212] transition-colors"
                   >
-                    {item.label}
+                    Our Products Catalog
                   </a>
                 </li>
-              ))}
+              )}
             </ul>
           </div>
 
