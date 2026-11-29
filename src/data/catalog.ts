@@ -353,3 +353,63 @@ export const TESTIMONIALS: TestimonialItem[] = [
     outcome: '48-hour emergency dispatch · Zero line leakage',
   },
 ];
+
+export interface TeamMember {
+  id: string;
+  index: string;
+  name: string;
+  role: string;
+  department: string;
+  experience: string;
+  bio: string;
+  /**
+   * How to add your team photo:
+   * 1. Place the image file in `public/team/` (e.g., `public/team/director.jpg`)
+   * 2. Set `photo: '/team/director.jpg'` below (recommended 3:4 portrait photo)
+   */
+  photo: string;
+}
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'leadership',
+    index: '01',
+    name: 'Managing Director',
+    role: 'Founder & Plant Leadership',
+    department: 'Strategy & Operations',
+    experience: '20+ Years',
+    bio: 'Overseeing manufacturing excellence, customer partnerships, and precision engineering standards since 2006.',
+    photo: '',
+  },
+  {
+    id: 'production',
+    index: '02',
+    name: 'Head of Production',
+    role: 'CNC & VMC Machining Floor',
+    department: 'Manufacturing',
+    experience: '15+ Years',
+    bio: 'Leading multi-axis turning, custom manifold block machining, and tight-tolerance bar-stock production.',
+    photo: '',
+  },
+  {
+    id: 'quality',
+    index: '03',
+    name: 'Quality Assurance Lead',
+    role: 'Hydrotesting & Metrology',
+    department: 'Quality Control',
+    experience: '12+ Years',
+    bio: 'Managing 100% hydrostatic shell tests, pneumatic seat checks, thread gauging, and EN 10204 3.1 certificates.',
+    photo: '',
+  },
+  {
+    id: 'sales',
+    index: '04',
+    name: 'Sales & Client Engineering',
+    role: 'Technical Quotes & Dispatch',
+    department: 'Customer Support',
+    experience: '10+ Years',
+    bio: 'Coordinating OEM specifications, material selections, and rapid shutdown deliveries across India.',
+    photo: '',
+  },
+];
+

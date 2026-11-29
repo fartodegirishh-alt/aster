@@ -160,7 +160,7 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                 <div>
                   <div className="text-xs text-slate-500">Manufacturing Works</div>
                   <div className="mt-0.5 text-sm font-medium text-slate-900 leading-relaxed">
-                    {COMPANY_CONTACT.addressFull}
+                    Gat No. 78, Jyotiba Nagar, Talawade MIDC Road, Pune – 411062, Maharashtra, India
                   </div>
                 </div>
               </div>
@@ -177,10 +177,10 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                       {COMPANY_CONTACT.phonePrimary} (Office)
                     </a>
                     <a
-                      href={`tel:${COMPANY_CONTACT.phoneMobile.replace(/\s+/g, '')}`}
+                      href="tel:+919881233606"
                       className="text-slate-900 hover:text-[#D46212] transition-colors"
                     >
-                      {COMPANY_CONTACT.phoneMobile} (Sales &amp; Dispatch)
+                      +91 9881233606 (Sales &amp; Dispatch)
                     </a>
                   </div>
                 </div>
@@ -191,10 +191,10 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                 <div>
                   <div className="text-xs text-slate-500">RFQ Email</div>
                   <a
-                    href={`mailto:${COMPANY_CONTACT.email}`}
+                    href="mailto:astervalves@rediffmail.com"
                     className="mt-0.5 block text-sm font-medium text-slate-900 hover:text-[#D46212] transition-colors"
                   >
-                    {COMPANY_CONTACT.email}
+                    astervalves@rediffmail.com
                   </a>
                 </div>
               </div>

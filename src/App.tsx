@@ -129,7 +129,12 @@ export default function App() {
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               >
-                {activePage === 'home' && <HeroSection onNavigate={navigateToPage} />}
+                {activePage === 'home' && (
+                  <HeroSection
+                    onNavigate={navigateToPage}
+                    onRequestQuote={handleRequestQuoteWithItem}
+                  />
+                )}
 
                 {activePage === 'about' && (
                   <AboutSection onContactClick={() => navigateToPage('contact')} />

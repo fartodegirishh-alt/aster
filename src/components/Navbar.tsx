@@ -43,29 +43,29 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6 flex-wrap">
             <a
-              href={`tel:${COMPANY_CONTACT.phonePrimary.replace(/\s+/g, '')}`}
+              href="tel:+919881233606"
               className="inline-flex items-center gap-1.5 hover:text-slate-900 transition-colors tabular-nums whitespace-nowrap"
             >
               <Phone className="w-3.5 h-3.5 text-[#D46212]" aria-hidden="true" />
-              <span>{COMPANY_CONTACT.phonePrimary}</span>
+              <span>+91 9881233606</span>
             </a>
             <a
-              href={`mailto:${COMPANY_CONTACT.email}`}
+              href="mailto:astervalves@rediffmail.com"
               className="inline-flex items-center gap-1.5 hover:text-slate-900 transition-colors whitespace-nowrap"
             >
               <Mail className="w-3.5 h-3.5 text-[#D46212]" aria-hidden="true" />
-              <span>{COMPANY_CONTACT.email}</span>
+              <span>astervalves@rediffmail.com</span>
             </a>
             <span className="inline-flex items-center gap-1.5 text-slate-500 whitespace-nowrap">
               <MapPin className="w-3.5 h-3.5 text-[#0284B2]" aria-hidden="true" />
-              <span>{COMPANY_CONTACT.addressShort}</span>
+              <span>Talawade, Pune, India 411062</span>
             </span>
           </div>
 
           <div className="flex items-center gap-5 shrink-0">
             <span className="hidden lg:inline-flex items-center gap-1.5 text-slate-500 whitespace-nowrap tabular-nums">
               <Clock className="w-3.5 h-3.5 text-[#0284B2]" aria-hidden="true" />
-              <span>{COMPANY_CONTACT.hours}</span>
+              <span>{COMPANY_CONTACT.hours} · Thursday Closed</span>
             </span>
             <a
               href={COMPANY_CONTACT.whatsappUrl}
