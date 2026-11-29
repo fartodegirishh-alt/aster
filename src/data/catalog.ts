@@ -167,6 +167,7 @@ export const PRODUCTS: ProductItem[] = [
     relatedIds: [
       'two-way-ball-valve-pn-200-screwed-ends',
       'two-way-ball-valve-double-ferrule-tube-ends',
+      'three-way-switching-service-ball-valve',
     ],
     image: '/assets/aistudio/image_da2ce339.png',
   },
@@ -208,6 +209,7 @@ export const PRODUCTS: ProductItem[] = [
     relatedIds: [
       'two-way-ball-valve-pn-400-screwed-ends',
       'two-way-ball-valve-double-ferrule-tube-ends',
+      'three-way-switching-service-ball-valve',
     ],
     image: '/assets/aistudio/image_da2ce339.png',
   },
@@ -224,7 +226,7 @@ export const PRODUCTS: ProductItem[] = [
     imageAlt:
       'Two Way Ball Valve Double Ferrule Tube Ends in stainless steel with blue handle by Aster Engineering Pune',
     summary:
-      'A Two-Way Ball Valve with Double Ferrule Tube Ends is a compact, reliable isolation valve designed for instrumentation, hydraulic, and process tubing systems. The double-ferrule tube connection provides a secure, leak-tight connection without welding or threading.',
+      'Two-way instrumentation ball valve with double-ferrule compression tube ends, metric 6–16 mm and 1/4-inch to 1-inch.',
     pressureRating: 'Up to 3000 psig',
     materials: 'A 105, SS 304, SS 316, Brass',
     endConnections: 'Double Ferrule Tube Ends',
@@ -249,8 +251,100 @@ export const PRODUCTS: ProductItem[] = [
     relatedIds: [
       'two-way-ball-valve-pn-400-screwed-ends',
       'two-way-ball-valve-pn-200-screwed-ends',
+      'three-way-switching-service-ball-valve',
     ],
-    image: '/assets/aistudio/image_a2361146.png',
+    image: '/assets/aistudio/image_def3ef5b.png',
+  },
+  {
+    id: 'three-way-switching-service-ball-valve',
+    code: 'AE-BV-3WAY',
+    category: 'Instrumentation Valves',
+    section: 'ball-valves',
+    name: 'Three-Way Switching Service Ball Valve',
+    seoTitle:
+      'Three-Way Switching Service Ball Valve Pune | 3000 PSIG 3-Way Ball Valve – Aster Engineering',
+    seoDescription:
+      'Three-Way Switching Service Ball Valve rated to 3000 PSIG (-29 °C to +204 °C) with FNPT, BSPP, BSPT & ODT double-ferrule ends in A 105, SS 304, SS 316 & Brass. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Three-Way Switching Service Ball Valve in stainless steel with blue directional handle by Aster Engineering Pune',
+    summary:
+      'Three-way switching-service ball valve with 180° stem rotation for mixing and changeover duty, panel-mountable, 3 mm to 3/4-inch.',
+    pressureRating: 'Up to 3000 PSIG',
+    tempRange: '-29 °C to +204 °C',
+    materials: 'A 105, SS 304, SS 316, BRASS',
+    sizeRange: '3 mm to 12 mm · 1/8" to 3/4"',
+    endConnections: 'FNPT, BSPP, BSPT, ODT (Double-Ferrule Tube Ends)',
+    standards: 'Heat-code traceable · 100% tested · Fugitive emission testing available',
+    features: [
+      'Three-port configuration for flow switching and diversion',
+      'Available in L-port or T-port flow patterns',
+      '180° stem rotation for quick changeover or mixing duty with panel-mount provision',
+      'Compact and robust construction for reliable service',
+      'Low operating torque and smooth operation',
+      'Wide range of materials and pressure ratings',
+      'Various end connections available as per requirement',
+      'Positive shut-off with low leakage',
+    ],
+    applications: [
+      'Flow direction switching',
+      'Pipeline selection and changeover',
+      'Instrumentation and hydraulic systems',
+      'Process isolation and bypass arrangements',
+      'Sampling and drain systems',
+    ],
+    relatedIds: [
+      'two-way-ball-valve-pn-400-screwed-ends',
+      'two-way-ball-valve-pn-200-screwed-ends',
+      'two-way-ball-valve-double-ferrule-tube-ends',
+    ],
+    image: '/assets/aistudio/image_01c1e29a.png',
+  },
+  {
+    id: 'four-way-switching-service-ball-valve',
+    code: 'AE-BV-4WAY',
+    category: 'Instrumentation Valves',
+    section: 'ball-valves',
+    name: 'Four-Way Switching Service Ball Valve',
+    seoTitle:
+      'Four-Way Switching Service Ball Valve Pune | 3000 PSIG Multi-Port Ball Valve – Aster Engineering',
+    seoDescription:
+      'Four-Way Switching Service Ball Valve rated to 3000 PSIG (-29 °C to +204 °C) with 90° quarter-turn operation, FNPT, BSPP, BSPT & ODT double-ferrule ends in A 105, SS 304, SS 316 & Brass. NACE-compliant option, heat-code traceable and 100% tested.',
+    imageAlt:
+      'Four-Way Switching Service Ball Valve in stainless steel with blue directional handle by Aster Engineering Pune',
+    summary:
+      'Four-way switching-service ball valve with 90° stem rotation and low operating torque, panel-mountable, 3 mm to 3/4-inch.',
+    pressureRating: 'Up to 3000 PSIG',
+    tempRange: '-29 °C to +204 °C',
+    materials: 'A 105, SS 304, SS 316, BRASS',
+    sizeRange: '3 mm to 12 mm · 1/8" to 3/4"',
+    endConnections: 'FNPT, BSPP, BSPT, ODT (Double-Ferrule Tube Ends)',
+    standards: 'Heat-code traceable · 100% tested · NACE-compliant construction available',
+    features: [
+      'Four-way flow switching for directing process media between multiple flow paths.',
+      'Multi-port ball design enables efficient flow-path selection and changeover.',
+      'Quick quarter-turn operation for fast and reliable switching.',
+      'Positive flow isolation with reliable sealing between selected ports.',
+      'Low operating torque for smooth and easy operation.',
+      'Compact construction helps reduce installation space and weight.',
+      'Multiple port configurations available as per application requirements.',
+      'NACE-compliant construction available for sour-service applications.',
+      'Can be customized for specific switching sequences and flow patterns.',
+    ],
+    applications: [
+      'Process flow switching',
+      'Sampling and instrumentation systems',
+      'Hydraulic and pneumatic circuits',
+      'Oil & Gas and petrochemical plants',
+      'Chemical processing',
+      'Process skids and manifolds',
+      'Changeover and bypass arrangements',
+    ],
+    relatedIds: [
+      'three-way-switching-service-ball-valve',
+      'two-way-ball-valve-pn-400-screwed-ends',
+      'two-way-ball-valve-double-ferrule-tube-ends',
+    ],
+    image: '/assets/aistudio/image_0e593bd7.png',
   },
 ];
 
