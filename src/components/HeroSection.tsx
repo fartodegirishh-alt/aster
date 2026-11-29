@@ -9,6 +9,7 @@ export type PageId = 'home' | 'about' | 'products' | 'industries' | 'why-us' | '
 interface HeroSectionProps {
   onNavigate: (pageId: PageId) => void;
   onRequestQuote?: (itemLabel: string) => void;
+  onSelectProductSlug?: (productSlug?: string) => void;
 }
 
 interface CounterCardProps {
@@ -108,26 +109,40 @@ const HOME_PAGE_LINKS: { page: PageId; number: string; title: string; summary: s
   },
 ];
 
-const FEATURED_PRODUCT_IDS = ['needle-valves', 'ball-valves', 'five-way-manifolds', 'pipe-fittings'];
+const FEATURED_PRODUCT_IDS = [
+  'needle-valves',
+  'ball-valves',
+  'five-way-manifolds',
+  'double-compression-tube-fittings',
+];
 
 function FeaturedProductCard({
   product,
-  onNavigateProducts,
+  onOpenProduct,
   onRequestQuote,
 }: {
   product: (typeof PRODUCTS)[number];
-  onNavigateProducts: () => void;
+  onOpenProduct: (slug: string) => void;
   onRequestQuote?: (itemLabel: string) => void;
 }) {
   const [failed, setFailed] = useState(false);
 
   return (
     <article className="rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col">
-      <div className="aspect-[4/3] w-full bg-slate-100 border-b border-slate-200 overflow-hidden">
+      <a
+        href={`/products/${product.id}`}
+        onClick={(e) => {
+          e.preventDefault();
+          onOpenProduct(product.id);
+        }}
+        className="aspect-[4/3] w-full bg-slate-100 border-b border-slate-200 overflow-hidden block"
+      >
         {!failed ? (
           <img
             src={product.image}
-            alt={`${product.name} – ${product.standards}`}
+            alt={product.imageAlt}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
             className="w-full h-full object-cover"
@@ -140,7 +155,7 @@ function FeaturedProductCard({
             <span className="mt-1 text-xs text-slate-500">{product.code}</span>
           </div>
         )}
-      </div>
+      </a>
 
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
@@ -150,7 +165,16 @@ function FeaturedProductCard({
             <span>{product.category}</span>
           </div>
           <h3 className="mt-1.5 font-display text-lg font-semibold text-slate-900">
-            {product.name}
+            <a
+              href={`/products/${product.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenProduct(product.id);
+              }}
+              className="hover:text-[#0284B2] transition-colors"
+            >
+              {product.name}
+            </a>
           </h3>
           <p className="mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-2">
             {product.summary}
@@ -176,27 +200,34 @@ function FeaturedProductCard({
           <button
             type="button"
             onClick={() =>
-              onRequestQuote ? onRequestQuote(product.name) : onNavigateProducts()
+              onRequestQuote ? onRequestQuote(product.name) : onOpenProduct(product.id)
             }
             className="text-xs font-semibold text-[#D46212] hover:text-[#B8510B] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Request Quote</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
-          <button
-            type="button"
-            onClick={onNavigateProducts}
-            className="text-xs font-medium text-[#0284B2] hover:text-[#03698E] whitespace-nowrap shrink-0 cursor-pointer"
+          <a
+            href={`/products/${product.id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenProduct(product.id);
+            }}
+            className="text-xs font-medium text-[#0284B2] hover:text-[#03698E] whitespace-nowrap shrink-0"
           >
             Full Specs
-          </button>
+          </a>
         </div>
       </div>
     </article>
   );
 }
 
-export function HeroSection({ onNavigate, onRequestQuote }: HeroSectionProps) {
+export function HeroSection({
+  onNavigate,
+  onRequestQuote,
+  onSelectProductSlug,
+}: HeroSectionProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const [facilityImgFailed, setFacilityImgFailed] = useState(false);
   const featuredProducts = PRODUCTS.filter((p) => FEATURED_PRODUCT_IDS.includes(p.id));
@@ -264,8 +295,9 @@ export function HeroSection({ onNavigate, onRequestQuote }: HeroSectionProps) {
                 transition={{ duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl"
               >
-                Trusted manufacturer and supplier of high-quality industrial valves, manifolds and
-                fittings since 2006.
+                Aster Engineering in Talawade, Pune is an industrial valves supplier and
+                manufacturer of needle, ball, gate, globe &amp; check valves, 2/3/5-way manifolds,
+                tube fittings, condensate pots, and pressure snubbers since 2006.
               </motion.p>
 
               <motion.div
@@ -318,7 +350,9 @@ export function HeroSection({ onNavigate, onRequestQuote }: HeroSectionProps) {
                 {!imageFailed ? (
                   <img
                     src={MEDIA_ASSETS.hero}
-                    alt="Precision CNC-machined SS316 needle valves, 5-valve manifolds, and double-ferrule tube fittings manufactured by Aster Engineering"
+                    alt="Precision CNC-machined SS316 needle valves, 5-way manifolds, and double compression tube fittings manufactured by Aster Engineering Pune"
+                    fetchPriority="high"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setImageFailed(true)}
                     className="w-full h-full object-cover"
@@ -468,7 +502,9 @@ export function HeroSection({ onNavigate, onRequestQuote }: HeroSectionProps) {
               <FeaturedProductCard
                 key={product.id}
                 product={product}
-                onNavigateProducts={() => onNavigate('products')}
+                onOpenProduct={(slug) =>
+                  onSelectProductSlug ? onSelectProductSlug(slug) : onNavigate('products')
+                }
                 onRequestQuote={onRequestQuote}
               />
             ))}
@@ -490,6 +526,8 @@ export function HeroSection({ onNavigate, onRequestQuote }: HeroSectionProps) {
                   <img
                     src={MEDIA_ASSETS.cncFacility}
                     alt="Aster Engineering Talawade Pune CNC and VMC machining center"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setFacilityImgFailed(true)}
                     className="w-full h-full object-cover"

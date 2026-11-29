@@ -50,9 +50,9 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
               <div className="text-xs font-semibold text-[#0284B2]">
                 About Our Pune Facility · Established 2006
               </div>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
+              <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
                 Welcome to ASTER ENGINEERING
-              </h2>
+              </h1>
 
               <div className="mt-5 space-y-4 text-base text-slate-600 leading-relaxed max-w-2xl">
                 <p>
@@ -75,9 +75,9 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
                   <div className="font-mono text-xs font-semibold text-[#D46212] tabular-nums">
                     {item.index}.
                   </div>
-                  <h3 className="mt-1.5 font-display text-base font-semibold text-slate-900">
+                  <h2 className="mt-1.5 font-display text-base font-semibold text-slate-900">
                     {item.title}
-                  </h3>
+                  </h2>
                   <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                     {item.description}
                   </p>
@@ -115,6 +115,8 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
                   <img
                     src={MEDIA_ASSETS.cncFacility}
                     alt="Multi-axis CNC turning center machining stainless steel valve body inside Aster Engineering Talawade Pune facility"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setImageFailed(true)}
                     className="w-full h-full object-cover"

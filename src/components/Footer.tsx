@@ -3,6 +3,7 @@ import type { PageId } from './HeroSection';
 
 interface FooterProps {
   onNavigate: (pageId: PageId | 'admin') => void;
+  onSelectProductSlug: (productSlug?: string) => void;
 }
 
 const FOOTER_LINKS: { id: PageId; label: string }[] = [
@@ -14,16 +15,27 @@ const FOOTER_LINKS: { id: PageId; label: string }[] = [
   { id: 'contact', label: 'Contact Us' },
 ];
 
-export function Footer({ onNavigate }: FooterProps) {
+const FOOTER_PRODUCT_LINKS: { slug: string; label: string }[] = [
+  { slug: 'needle-valves', label: 'Needle Valves' },
+  { slug: 'ball-valves', label: 'Ball Valves' },
+  { slug: 'gate-valves', label: 'Gate & Globe Valves' },
+  { slug: 'five-way-manifolds', label: '2 / 3 / 5-Way Manifolds' },
+  { slug: 'double-compression-tube-fittings', label: 'Double Compression Tube Fittings' },
+  { slug: 'condensate-pots', label: 'Condensate Pots & Snubbers' },
+];
+
+export function Footer({ onNavigate, onSelectProductSlug }: FooterProps) {
   return (
     <footer className="bg-[#F2F7FA] text-slate-600 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-sky-100">
-          <div className="md:col-span-5 space-y-3">
+          <div className="md:col-span-4 space-y-3">
             <div className="inline-flex items-center gap-3">
               <img
                 src={MEDIA_ASSETS.logo}
-                alt="Aster Engineering Logo"
+                alt="Aster Engineering Talawade Pune Logo"
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-auto object-contain shrink-0"
               />
               <div>
@@ -36,19 +48,19 @@ export function Footer({ onNavigate }: FooterProps) {
               </div>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-              Manufacturer and supplier of precision industrial valves, instrumentation manifolds,
-              and double-ferrule tube fittings since 2006.
+              Industrial valves supplier in Pune since 2006. Manufacturing precision needle, ball,
+              gate, globe &amp; check valves, 2/3/5-way manifolds, and instrumentation fittings.
             </p>
             <div className="text-xs text-slate-500">{COMPANY_CONTACT.addressFull}</div>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5">
+          <div className="md:col-span-2 space-y-2.5">
             <div className="text-xs font-semibold text-slate-900">Pages</div>
             <ul className="space-y-2 text-sm">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.id}>
                   <a
-                    href={`#/${link.id}`}
+                    href={link.id === 'home' ? '/' : `/${link.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(link.id);
@@ -62,7 +74,27 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-2.5">
+          <div className="md:col-span-3 space-y-2.5">
+            <div className="text-xs font-semibold text-slate-900">Key Products</div>
+            <ul className="space-y-2 text-sm">
+              {FOOTER_PRODUCT_LINKS.map((item) => (
+                <li key={item.slug}>
+                  <a
+                    href={`/products/${item.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectProductSlug(item.slug);
+                    }}
+                    className="hover:text-[#D46212] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3 space-y-2.5">
             <div className="text-xs font-semibold text-slate-900">Direct Contact</div>
             <div className="space-y-1.5 text-sm tabular-nums">
               <div>
@@ -84,7 +116,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <div className="text-xs text-slate-500">{COMPANY_CONTACT.hours}</div>
               <div className="pt-2">
                 <a
-                  href="#/admin"
+                  href="/admin"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('admin');

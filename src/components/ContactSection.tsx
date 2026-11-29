@@ -145,9 +145,9 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
               <div className="text-xs font-semibold text-[#0284B2]">
                 Direct Sales &amp; Engineering Desk
               </div>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
+              <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
                 Contact Us &amp; Request a Quote
-              </h2>
+              </h1>
               <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
                 Send your bill of materials, pressure ratings, or custom CAD drawings directly to
                 our Talawade, Pune team for prompt pricing and delivery timelines.

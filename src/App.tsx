@@ -11,90 +11,101 @@ import { ContactSection } from './components/ContactSection';
 import { AdminEnquiriesPage } from './components/AdminEnquiriesPage';
 import { Footer } from './components/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { PRODUCTS } from './data/catalog';
+import { applySeoForRoute, getRouteMeta, type RouteId, type RouteState } from './lib/seo';
 
-type RouteId = PageId | 'admin';
+const VALID_PAGES: RouteId[] = ['home', 'about', 'products', 'industries', 'why-us', 'contact', 'admin'];
 
-const VALID_ROUTES: RouteId[] = ['home', 'about', 'products', 'industries', 'why-us', 'contact', 'admin'];
+function parseRouteFromLocation(): RouteState {
+  // Support legacy hash links (#/products, #/products/needle-valves) as fallback
+  const hashRaw = window.location.hash.replace(/^#\/?/, '').trim();
+  const rawPath = hashRaw || window.location.pathname.replace(/^\/+|\/+$/g, '');
 
-const PAGE_META: Record<RouteId, { title: string; breadcrumb: string }> = {
-  home: {
-    title: 'Aster Engineering – Industrial Valves, Manifolds & Fittings',
-    breadcrumb: 'Home',
-  },
-  about: {
-    title: 'About Us – Aster Engineering | Talawade, Pune',
-    breadcrumb: 'About Us',
-  },
-  products: {
-    title: 'Our Products – Valves, Manifolds, Pipe Fittings & Siphon Tubes | Aster Engineering',
-    breadcrumb: 'Our Products',
-  },
-  industries: {
-    title: 'Industries Served – Aster Engineering',
-    breadcrumb: 'Industries',
-  },
-  'why-us': {
-    title: 'Why Choose Us – Quality & CNC Precision | Aster Engineering',
-    breadcrumb: 'Why Choose Us',
-  },
-  contact: {
-    title: 'Contact Us & Request a Quote – Aster Engineering',
-    breadcrumb: 'Contact Us',
-  },
-  admin: {
-    title: 'Sales Enquiries Portal – Aster Engineering',
-    breadcrumb: 'Sales Enquiries Portal',
-  },
-};
+  if (!rawPath || rawPath === 'home') {
+    return { page: 'home' };
+  }
 
-function getPageFromHash(): RouteId {
-  const raw = window.location.hash.replace(/^#\/?/, '') as RouteId;
-  return VALID_ROUTES.includes(raw) ? raw : 'home';
+  const segments = rawPath.split('/').filter(Boolean);
+  const first = segments[0] as RouteId;
+
+  if (first === 'products' && segments[1]) {
+    const matchedProduct = PRODUCTS.find((p) => p.id === segments[1]);
+    if (matchedProduct) {
+      return { page: 'products', productSlug: matchedProduct.id };
+    }
+    return { page: 'products' };
+  }
+
+  if (VALID_PAGES.includes(first)) {
+    return { page: first };
+  }
+
+  return { page: 'home' };
+}
+
+function getPathForRoute(route: RouteState): string {
+  if (route.page === 'home') return '/';
+  if (route.page === 'products' && route.productSlug) {
+    return `/products/${route.productSlug}`;
+  }
+  return `/${route.page}`;
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState<RouteId>(() => getPageFromHash());
+  const [route, setRoute] = useState<RouteState>(() => parseRouteFromLocation());
   const [preselectedProduct, setPreselectedProduct] = useState<string>('');
 
   useEffect(() => {
-    document.title = PAGE_META[activePage].title;
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
-    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.rel = 'canonical';
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.href = canonicalUrl;
-  }, [activePage]);
+    applySeoForRoute(route);
+  }, [route]);
 
-  const navigateToPage = useCallback((pageId: RouteId) => {
-    setActivePage(pageId);
-    const targetHash = `#/${pageId}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
+  const navigateToRoute = useCallback((nextRoute: RouteState) => {
+    setRoute(nextRoute);
+    const targetPath = getPathForRoute(nextRoute);
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
+  const navigateToPage = useCallback(
+    (pageId: RouteId) => {
+      navigateToRoute({ page: pageId });
+    },
+    [navigateToRoute]
+  );
+
+  const navigateToProduct = useCallback(
+    (productSlug?: string) => {
+      navigateToRoute({ page: 'products', productSlug });
+    },
+    [navigateToRoute]
+  );
+
   const handleRequestQuoteWithItem = useCallback(
     (itemLabel: string) => {
       setPreselectedProduct(itemLabel);
-      navigateToPage('contact');
+      navigateToRoute({ page: 'contact' });
     },
-    [navigateToPage]
+    [navigateToRoute]
   );
 
   useEffect(() => {
-    const onHashChange = () => {
-      setActivePage(getPageFromHash());
+    const onLocationChange = () => {
+      setRoute(parseRouteFromLocation());
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onLocationChange);
+    window.addEventListener('hashchange', onLocationChange);
+    return () => {
+      window.removeEventListener('popstate', onLocationChange);
+      window.removeEventListener('hashchange', onLocationChange);
+    };
   }, []);
 
+  const activePage = route.page;
   const navHighlightPage: PageId = activePage === 'admin' ? 'home' : activePage;
+  const { meta, product: activeProduct } = getRouteMeta(route);
 
   return (
     <ErrorBoundary>
@@ -104,26 +115,47 @@ export default function App() {
 
           <main className="flex-1">
             {activePage !== 'home' && (
-              <div className="bg-[#F2F7FA] border-b border-sky-100">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-xs text-slate-500">
-                  <button
-                    type="button"
-                    onClick={() => navigateToPage('home')}
-                    className="hover:text-[#0284B2] font-medium transition-colors cursor-pointer"
+              <nav
+                aria-label="Breadcrumb"
+                className="bg-[#F2F7FA] border-b border-sky-100"
+              >
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <a
+                    href="/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToPage('home');
+                    }}
+                    className="hover:text-[#0284B2] font-medium transition-colors"
                   >
                     Home
-                  </button>
+                  </a>
                   <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                  <span className="font-semibold text-[#0284B2]">
-                    {PAGE_META[activePage].breadcrumb}
-                  </span>
+                  {activeProduct ? (
+                    <>
+                      <a
+                        href="/products"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateToProduct(undefined);
+                        }}
+                        className="hover:text-[#0284B2] font-medium transition-colors"
+                      >
+                        Our Products
+                      </a>
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                      <span className="font-semibold text-[#0284B2]">{activeProduct.name}</span>
+                    </>
+                  ) : (
+                    <span className="font-semibold text-[#0284B2]">{meta.breadcrumb}</span>
+                  )}
                 </div>
-              </div>
+              </nav>
             )}
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={activePage}
+                key={activeProduct ? `products-${activeProduct.id}` : activePage}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
@@ -133,6 +165,7 @@ export default function App() {
                   <HeroSection
                     onNavigate={navigateToPage}
                     onRequestQuote={handleRequestQuoteWithItem}
+                    onSelectProductSlug={navigateToProduct}
                   />
                 )}
 
@@ -141,7 +174,11 @@ export default function App() {
                 )}
 
                 {activePage === 'products' && (
-                  <ProductsSection onSelectProductForQuote={handleRequestQuoteWithItem} />
+                  <ProductsSection
+                    selectedProductSlug={route.productSlug}
+                    onSelectProductSlug={navigateToProduct}
+                    onSelectProductForQuote={handleRequestQuoteWithItem}
+                  />
                 )}
 
                 {activePage === 'industries' && (
@@ -159,7 +196,7 @@ export default function App() {
             </AnimatePresence>
           </main>
 
-          <Footer onNavigate={navigateToPage} />
+          <Footer onNavigate={navigateToPage} onSelectProductSlug={navigateToProduct} />
         </div>
       </MotionConfig>
     </ErrorBoundary>

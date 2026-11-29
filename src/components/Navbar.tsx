@@ -91,7 +91,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 xl:gap-8">
           {/* Brand Zone: Uploaded Logo + Larger Aster Engineering Title + Tagline */}
           <a
-            href="#/home"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('home');
@@ -120,7 +120,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               return (
                 <a
                   key={link.id}
-                  href={`#/${link.id}`}
+                  href={link.id === 'home' ? '/' : `/${link.id}`}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
@@ -179,7 +179,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                   return (
                     <a
                       key={link.id}
-                      href={`#/${link.id}`}
+                      href={link.id === 'home' ? '/' : `/${link.id}`}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={(e) => {
                         e.preventDefault();

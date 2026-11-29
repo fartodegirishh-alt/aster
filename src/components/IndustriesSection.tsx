@@ -24,9 +24,9 @@ export function IndustriesSection({ onRequestIndustryQuote }: IndustriesSectionP
             <div className="text-xs font-semibold text-[#0284B2]">
               Application Engineering
             </div>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
+            <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
               4 Core Industries Served
-            </h2>
+            </h1>
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -59,9 +59,9 @@ export function IndustriesSection({ onRequestIndustryQuote }: IndustriesSectionP
                       </span>
                       <span className="text-slate-500 tabular-nums">{industry.pressureClass}</span>
                     </div>
-                    <h3 className="mt-2.5 font-display text-xl font-semibold text-slate-900">
+                    <h2 className="mt-2.5 font-display text-xl font-semibold text-slate-900">
                       {industry.name}
-                    </h3>
+                    </h2>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                       {industry.description}
                     </p>
@@ -88,7 +88,9 @@ export function IndustriesSection({ onRequestIndustryQuote }: IndustriesSectionP
               {!imageFailed ? (
                 <img
                   src={MEDIA_ASSETS.industriesPlant}
-                  alt="Stainless steel instrumentation manifolds and process piping inside industrial plant"
+                  alt="Stainless steel instrumentation manifolds and process piping inside industrial plant supplied by Aster Engineering Pune"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
                   className="w-full h-full object-cover"

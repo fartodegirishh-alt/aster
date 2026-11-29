@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Check, Layers, X } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowLeft, ArrowRight, Check, Layers } from 'lucide-react';
 import {
   PRODUCT_CATEGORIES,
   PRODUCTS,
@@ -9,10 +9,22 @@ import {
 } from '../data/catalog';
 
 interface ProductsSectionProps {
+  selectedProductSlug?: string;
+  onSelectProductSlug: (productSlug?: string) => void;
   onSelectProductForQuote: (productName: string) => void;
 }
 
-function ProductImage({ src, alt, category }: { src: string; alt: string; category: string }) {
+function ProductImage({
+  src,
+  alt,
+  category,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  category: string;
+  eager?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
@@ -26,6 +38,8 @@ function ProductImage({ src, alt, category }: { src: string; alt: string; catego
     <img
       src={src}
       alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -33,23 +47,254 @@ function ProductImage({ src, alt, category }: { src: string; alt: string; catego
   );
 }
 
-export function ProductsSection({ onSelectProductForQuote }: ProductsSectionProps) {
+function ProductDetailView({
+  product,
+  onBackToCatalog,
+  onSelectRelated,
+  onSelectProductForQuote,
+}: {
+  product: ProductItem;
+  onBackToCatalog: () => void;
+  onSelectRelated: (slug: string) => void;
+  onSelectProductForQuote: (productName: string) => void;
+}) {
+  const relatedProducts = product.relatedIds
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((item): item is ProductItem => Boolean(item));
+
+  return (
+    <section
+      id="product-detail"
+      className="bg-[#F7FAFC] text-slate-900 py-14 lg:py-20 border-b border-slate-200"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div>
+          <a
+            href="/products"
+            onClick={(e) => {
+              e.preventDefault();
+              onBackToCatalog();
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284B2] hover:text-[#03698E] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Back to All Products</span>
+          </a>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Product Media */}
+          <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+              <ProductImage
+                src={product.image}
+                alt={product.imageAlt}
+                category={product.category}
+                eager
+              />
+            </div>
+            <div className="px-5 py-4 bg-[#F2F7FA] border-t border-sky-100 flex items-center justify-between text-xs">
+              <span className="font-mono font-semibold text-[#D46212]">{product.code}</span>
+              <span className="font-medium text-[#0284B2]">{product.category}</span>
+            </div>
+          </div>
+
+          {/* Product Details & Specifications */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <div className="text-xs font-semibold text-[#0284B2]">
+                Aster Engineering Pune · {product.category}
+              </div>
+              <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
+                {product.name}
+              </h1>
+              <p className="mt-3 text-base text-slate-600 leading-relaxed">{product.summary}</p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-lg font-semibold text-slate-900 mb-3">
+                Technical Specifications
+              </h2>
+              <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                <table className="w-full text-left text-sm">
+                  <tbody className="divide-y divide-slate-200">
+                    <tr>
+                      <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500 w-44">
+                        Pressure Rating
+                      </th>
+                      <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums">
+                        {product.pressureRating}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
+                        Temperature Range
+                      </th>
+                      <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums">
+                        {product.tempRange}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
+                        Materials Available
+                      </th>
+                      <td className="py-3 px-4 text-xs text-slate-900">{product.materials}</td>
+                    </tr>
+                    <tr>
+                      <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
+                        Size Range
+                      </th>
+                      <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums">
+                        {product.sizeRange}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
+                        End Connections
+                      </th>
+                      <td className="py-3 px-4 text-xs text-slate-900">{product.endConnections}</td>
+                    </tr>
+                    <tr>
+                      <th className="py-3 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
+                        Standards &amp; Testing
+                      </th>
+                      <td className="py-3 px-4 font-mono text-xs text-slate-900">
+                        {product.standards}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-lg font-semibold text-slate-900 mb-2.5">
+                Typical Plant Applications
+              </h2>
+              <ul className="space-y-2">
+                {product.applications.map((app) => (
+                  <li key={app} className="flex items-start gap-2 text-sm text-slate-700">
+                    <Check
+                      className="w-4 h-4 text-[#D46212] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{app}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onSelectProductForQuote(product.name)}
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#D46212] hover:bg-[#B8510B] rounded-md transition-colors cursor-pointer"
+              >
+                <span>Request Quote for {product.name}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <a
+                href="/products"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onBackToCatalog();
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#0284B2] bg-white hover:bg-sky-50 border border-sky-200 rounded-md transition-colors"
+              >
+                <span>Browse All Valves &amp; Fittings</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Internal Links Between Relevant Product Pages */}
+        {relatedProducts.length > 0 && (
+          <div className="pt-10 border-t border-slate-200">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
+              <div>
+                <div className="text-xs font-semibold text-[#0284B2]">
+                  Companion Instrumentation Hardware
+                </div>
+                <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
+                  Related Products &amp; Fittings
+                </h2>
+              </div>
+              <a
+                href="/products"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onBackToCatalog();
+                }}
+                className="text-xs font-semibold text-[#D46212] hover:text-[#B8510B]"
+              >
+                View Complete Catalog
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedProducts.map((rel) => (
+                <a
+                  key={rel.id}
+                  href={`/products/${rel.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectRelated(rel.id);
+                  }}
+                  className="group rounded-xl border border-slate-200 bg-white p-5 hover:border-[#0284B2] transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <span className="font-mono font-semibold text-[#D46212]">{rel.code}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{rel.category}</span>
+                    </div>
+                    <h3 className="mt-1.5 font-display text-lg font-semibold text-slate-900 group-hover:text-[#0284B2] transition-colors">
+                      {rel.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-2">
+                      {rel.summary}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284B2]">
+                    <span>View {rel.name} Specifications</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function ProductsSection({
+  selectedProductSlug,
+  onSelectProductSlug,
+  onSelectProductForQuote,
+}: ProductsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
-  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+
+  const activeProduct = selectedProductSlug
+    ? PRODUCTS.find((p) => p.id === selectedProductSlug)
+    : undefined;
+
+  if (activeProduct) {
+    return (
+      <ProductDetailView
+        product={activeProduct}
+        onBackToCatalog={() => onSelectProductSlug(undefined)}
+        onSelectRelated={(slug) => onSelectProductSlug(slug)}
+        onSelectProductForQuote={onSelectProductForQuote}
+      />
+    );
+  }
 
   const filteredProducts =
     activeCategory === 'All'
       ? PRODUCTS
       : PRODUCTS.filter((p) => p.category === activeCategory);
-
-  useEffect(() => {
-    if (!selectedProduct) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProduct(null);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProduct]);
 
   return (
     <section
@@ -59,15 +304,17 @@ export function ProductsSection({ onSelectProductForQuote }: ProductsSectionProp
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Header & Clean Category Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200">
-          <div className="max-w-xl">
+          <div className="max-w-2xl">
             <div className="text-xs font-semibold text-[#0284B2]">
-              Precision Flow Control Catalog
+              Aster Engineering Pune · Flow Control Catalog
             </div>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
-              Our Products
-            </h2>
+            <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
+              Industrial Valves, Manifolds &amp; Tube Fittings
+            </h1>
             <p className="mt-3 text-base text-slate-600 leading-relaxed">
-              Precision valves, manifolds, pipe fittings, and siphon tubes built for industrial process control.
+              Precision needle, ball, gate, globe, and check valves, 2-way, 3-way, and 5-way
+              manifold valves, double compression tube fittings, hydraulic fittings, condensate
+              pots, and pressure snubbers.
             </p>
           </div>
 
@@ -98,7 +345,7 @@ export function ProductsSection({ onSelectProductForQuote }: ProductsSectionProp
           </div>
         </div>
 
-        {/* Clean, Easy-to-Scan Product Cards */}
+        {/* Clean, Easy-to-Scan Product Cards with Crawlable Links */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredProducts.map((product) => (
             <motion.article
@@ -109,10 +356,17 @@ export function ProductsSection({ onSelectProductForQuote }: ProductsSectionProp
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="group flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-sky-300 hover:shadow-sm transition-all"
             >
-              <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+              <a
+                href={`/products/${product.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectProductSlug(product.id);
+                }}
+                className="aspect-[4/3] bg-slate-100 overflow-hidden relative block"
+              >
                 <ProductImage
                   src={product.image}
-                  alt={product.name}
+                  alt={product.imageAlt}
                   category={product.category}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
@@ -120,13 +374,22 @@ export function ProductsSection({ onSelectProductForQuote }: ProductsSectionProp
                   <span className="font-mono text-slate-100">{product.code}</span>
                   <span className="font-medium text-orange-300">{product.category}</span>
                 </div>
-              </div>
+              </a>
 
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-display text-lg font-semibold text-slate-900 leading-snug">
-                    {product.name}
-                  </h3>
+                  <h2 className="font-display text-lg font-semibold text-slate-900 leading-snug">
+                    <a
+                      href={`/products/${product.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectProductSlug(product.id);
+                      }}
+                      className="hover:text-[#0284B2] transition-colors"
+                    >
+                      {product.name}
+                    </a>
+                  </h2>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                     {product.summary}
                   </p>
@@ -149,13 +412,16 @@ export function ProductsSection({ onSelectProductForQuote }: ProductsSectionProp
                 </div>
 
                 <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProduct(product)}
-                    className="text-xs font-semibold text-[#0284B2] hover:text-[#03698E] transition-colors cursor-pointer py-1.5"
+                  <a
+                    href={`/products/${product.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectProductSlug(product.id);
+                    }}
+                    className="text-xs font-semibold text-[#0284B2] hover:text-[#03698E] transition-colors py-1.5"
                   >
                     Specs
-                  </button>
+                  </a>
                   <button
                     type="button"
                     onClick={() => onSelectProductForQuote(product.name)}
@@ -170,148 +436,6 @@ export function ProductsSection({ onSelectProductForQuote }: ProductsSectionProp
           ))}
         </div>
       </div>
-
-      {/* Light Technical Specification Modal */}
-      <AnimatePresence>
-        {selectedProduct && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
-            onClick={() => setSelectedProduct(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="product-modal-title"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl rounded-xl bg-white border border-slate-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
-            >
-              <div className="px-6 py-4 bg-[#F2F7FA] flex items-center justify-between gap-4 border-b border-sky-100">
-                <div>
-                  <div className="text-xs font-mono text-[#0284B2] font-medium">
-                    {selectedProduct.code} · {selectedProduct.category}
-                  </div>
-                  <h3
-                    id="product-modal-title"
-                    className="font-display text-xl font-bold text-slate-900 mt-0.5"
-                  >
-                    {selectedProduct.name}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProduct(null)}
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-slate-900 hover:bg-sky-100/70 transition-colors cursor-pointer"
-                  aria-label="Close specifications"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="p-6 overflow-y-auto space-y-6">
-                <p className="text-sm text-slate-600 leading-relaxed">{selectedProduct.summary}</p>
-
-                <div className="rounded-lg border border-slate-200 overflow-hidden">
-                  <table className="w-full text-left text-sm">
-                    <tbody className="divide-y divide-slate-200">
-                      <tr>
-                        <th className="py-2.5 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500 w-40">
-                          Pressure Rating
-                        </th>
-                        <td className="py-2.5 px-4 font-mono text-xs text-slate-900 tabular-nums">
-                          {selectedProduct.pressureRating}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th className="py-2.5 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                          Temperature Range
-                        </th>
-                        <td className="py-2.5 px-4 font-mono text-xs text-slate-900 tabular-nums">
-                          {selectedProduct.tempRange}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th className="py-2.5 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                          Materials Available
-                        </th>
-                        <td className="py-2.5 px-4 text-xs text-slate-900">
-                          {selectedProduct.materials}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th className="py-2.5 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                          Size Range
-                        </th>
-                        <td className="py-2.5 px-4 font-mono text-xs text-slate-900 tabular-nums">
-                          {selectedProduct.sizeRange}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th className="py-2.5 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                          End Connections
-                        </th>
-                        <td className="py-2.5 px-4 text-xs text-slate-900">
-                          {selectedProduct.endConnections}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th className="py-2.5 px-4 bg-[#F7FAFC] text-xs font-medium text-slate-500">
-                          Standards &amp; Testing
-                        </th>
-                        <td className="py-2.5 px-4 font-mono text-xs text-slate-900">
-                          {selectedProduct.standards}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-semibold text-slate-500 mb-2.5">
-                    Typical Plant Applications
-                  </h4>
-                  <ul className="space-y-1.5">
-                    {selectedProduct.applications.map((app) => (
-                      <li key={app} className="flex items-start gap-2 text-sm text-slate-700">
-                        <Check
-                          className="w-4 h-4 text-[#D46212] shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{app}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProduct(null)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-md cursor-pointer"
-                >
-                  Close
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const name = selectedProduct.name;
-                    setSelectedProduct(null);
-                    onSelectProductForQuote(name);
-                  }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#D46212] hover:bg-[#B8510B] rounded-md transition-colors cursor-pointer"
-                >
-                  <span>Request Quote for This Product</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

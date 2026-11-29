@@ -35,9 +35,9 @@ export function WhyChooseUsSection() {
           <div className="text-xs font-semibold text-[#0284B2]">
             Engineering Discipline &amp; Quality Assurance
           </div>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
+          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
             Why Choose Aster Engineering
-          </h2>
+          </h1>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Every batch is machined, gauged, and pressure-tested in-house at Talawade, Pune before
             shipment.
@@ -58,9 +58,9 @@ export function WhyChooseUsSection() {
               <div className="font-mono text-xs font-semibold text-[#D46212] tabular-nums">
                 {item.number}.
               </div>
-              <h3 className="mt-2 font-display text-lg font-semibold text-slate-900">
+              <h2 className="mt-2 font-display text-lg font-semibold text-slate-900">
                 {item.title}
-              </h3>
+              </h2>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.detail}</p>
             </motion.div>
           ))}
@@ -70,9 +70,9 @@ export function WhyChooseUsSection() {
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col">
             <div className="px-6 py-4 bg-[#F7FAFC] border-b border-slate-200 flex items-center justify-between gap-4">
-              <h3 className="font-display text-base font-semibold text-slate-900">
+              <h2 className="font-display text-base font-semibold text-slate-900">
                 Pre-Dispatch Inspection &amp; Testing
-              </h3>
+              </h2>
               <span className="font-mono text-xs font-medium text-[#0284B2]">Talawade QA Lab</span>
             </div>
 
