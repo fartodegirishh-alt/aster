@@ -456,62 +456,27 @@ export const ADVANTAGES: AdvantageItem[] = [
   },
 ];
 
-export interface TeamMember {
-  id: string;
-  index: string;
-  name: string;
-  role: string;
-  department: string;
-  experience: string;
-  bio: string;
+export interface TeamPhotoConfig {
+  title: string;
+  subtitle: string;
+  caption: string;
+  locationLabel: string;
   /**
-   * How to add your team photo:
-   * 1. Place the image file in `public/team/` (e.g., `public/team/director.jpg`)
-   * 2. Set `photo: '/team/director.jpg'` below (recommended 3:4 portrait photo)
+   * How to add your team group photo:
+   * 1. Place the horizontal/landscape image file in `public/team/` (e.g., `public/team/aster-team.jpg`)
+   * 2. Set `photo: '/team/aster-team.jpg'` below (recommended 16:9 or 2:1 horizontal photo)
    */
   photo: string;
+  alt: string;
 }
 
-export const TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: 'leadership',
-    index: '01',
-    name: 'Managing Director',
-    role: 'Founder & Plant Leadership',
-    department: 'Strategy & Operations',
-    experience: '20+ Years',
-    bio: 'Overseeing manufacturing excellence, customer partnerships, and precision engineering standards since 2006.',
-    photo: '',
-  },
-  {
-    id: 'production',
-    index: '02',
-    name: 'Head of Production',
-    role: 'CNC & VMC Machining Floor',
-    department: 'Manufacturing',
-    experience: '15+ Years',
-    bio: 'Leading multi-axis turning, custom manifold block machining, and tight-tolerance bar-stock production.',
-    photo: '',
-  },
-  {
-    id: 'quality',
-    index: '03',
-    name: 'Quality Assurance Lead',
-    role: 'Hydrotesting & Metrology',
-    department: 'Quality Control',
-    experience: '12+ Years',
-    bio: 'Managing 100% hydrostatic shell tests, pneumatic seat checks, thread gauging, and EN 10204 3.1 certificates.',
-    photo: '',
-  },
-  {
-    id: 'sales',
-    index: '04',
-    name: 'Sales & Client Engineering',
-    role: 'Technical Quotes & Dispatch',
-    department: 'Customer Support',
-    experience: '10+ Years',
-    bio: 'Coordinating OEM specifications, material selections, and rapid shutdown deliveries across India.',
-    photo: '',
-  },
-];
+export const TEAM_PHOTO: TeamPhotoConfig = {
+  title: 'Our Team',
+  subtitle:
+    'Skilled machinists, quality inspectors, and engineers behind every valve, manifold, and tube fitting manufactured at Aster Engineering.',
+  caption: 'Aster Engineering Team · Gat No. 78, Jyotibanagar, Talawade, Pune',
+  locationLabel: 'Talawade, Pune · Est. 2006',
+  photo: '',
+  alt: 'Aster Engineering manufacturing and engineering team at Talawade, Pune facility',
+};
 

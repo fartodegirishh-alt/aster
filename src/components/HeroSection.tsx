@@ -582,7 +582,7 @@ export function HeroSection({
         </section>
       )}
 
-      {/* Our Team Section (4-Slot Portrait Photo Template) */}
+      {/* Our Team Section (Single Horizontal Photo Template) */}
       <TeamSection />
 
       {/* Talawade Facility Proof & Process Industries Snapshot */}
