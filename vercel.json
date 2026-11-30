@@ -10,6 +10,17 @@
       ],
       "destination": "https://www.astervalves.in/:path*",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "asterwebsite-mocha.vercel.app"
+        }
+      ],
+      "destination": "https://www.astervalves.in/:path*",
+      "permanent": true
     }
   ],
   "rewrites": [
