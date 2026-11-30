@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 import { ArrowRight, ArrowUpRight, FileText, Phone, ShieldCheck } from 'lucide-react';
-import { INDUSTRIES, MEDIA_ASSETS, PRODUCTS, TESTIMONIALS } from '../data/catalog';
+import { INDUSTRIES, MEDIA_ASSETS, PRODUCTS } from '../data/catalog';
 import { TeamSection } from './TeamSection';
 
 export type PageId = 'home' | 'about' | 'products' | 'industries' | 'why-us' | 'contact';
@@ -234,7 +234,6 @@ export function HeroSection({
   const [facilityImgFailed, setFacilityImgFailed] = useState(false);
   const matchedFeatured = PRODUCTS.filter((p) => FEATURED_PRODUCT_IDS.includes(p.id));
   const featuredProducts = matchedFeatured.length > 0 ? matchedFeatured : PRODUCTS.slice(0, 4);
-  const leadTestimonial = TESTIMONIALS[0];
 
   return (
     <>
@@ -630,70 +629,72 @@ export function HeroSection({
               </div>
             </div>
 
-            {/* Right: Industries Served + Customer Proof */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
-                  <div>
-                    <div className="text-xs font-semibold text-[#0284B2]">
-                      Industries We Serve
+            {/* Right: Industries Served */}
+            <div className="lg:col-span-6 flex">
+              <div className="w-full rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                      <div className="text-xs font-semibold text-[#0284B2]">
+                        Industries We Serve
+                      </div>
+                      <h2 className="mt-1 font-display text-lg font-semibold text-slate-900">
+                        Built for Critical Process Plants
+                      </h2>
                     </div>
-                    <h2 className="mt-1 font-display text-lg font-semibold text-slate-900">
-                      Built for Critical Process Plants
-                    </h2>
+                    <a
+                      href="/industries"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('industries');
+                      }}
+                      className="text-xs font-semibold text-[#D46212] hover:text-[#B8510B] whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      All Sectors
+                    </a>
                   </div>
+
+                  <div className="divide-y divide-slate-100 mt-1">
+                    {INDUSTRIES.map((industry) => (
+                      <div key={industry.id} className="py-4 space-y-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <div className="flex items-baseline gap-2.5">
+                            <span className="font-mono text-xs font-semibold text-[#D46212] tabular-nums">
+                              {industry.index}.
+                            </span>
+                            <span className="font-display text-sm font-semibold text-slate-900">
+                              {industry.name}
+                            </span>
+                          </div>
+                          <span className="text-xs text-slate-500 tabular-nums">
+                            {industry.pressureClass}
+                          </span>
+                        </div>
+                        <div className="pl-6 text-xs text-slate-500">
+                          {industry.recommendedHardware}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <span className="text-slate-500">
+                    Supplying alloy-matched instrumentation across India
+                  </span>
                   <a
                     href="/industries"
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate('industries');
                     }}
-                    className="text-xs font-semibold text-[#D46212] hover:text-[#B8510B] whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#0284B2] hover:text-[#03698E] whitespace-nowrap shrink-0"
                   >
-                    All Sectors
+                    <span>Explore Sector Specifications</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
-
-                <div className="divide-y divide-slate-100">
-                  {INDUSTRIES.map((industry) => (
-                    <div
-                      key={industry.id}
-                      className="py-3.5 flex flex-wrap items-baseline justify-between gap-2"
-                    >
-                      <div className="flex items-baseline gap-2.5">
-                        <span className="font-mono text-xs font-semibold text-[#D46212] tabular-nums">
-                          {industry.index}.
-                        </span>
-                        <span className="font-display text-sm font-semibold text-slate-900">
-                          {industry.name}
-                        </span>
-                      </div>
-                      <span className="text-xs text-slate-500 tabular-nums">
-                        {industry.pressureClass}
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </div>
-
-              {leadTestimonial && (
-                <figure className="rounded-xl border border-slate-200 bg-white p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="text-xs font-mono font-medium text-[#0284B2]">
-                      {leadTestimonial.outcome}
-                    </div>
-                    <blockquote className="mt-2.5 text-sm text-slate-700 leading-relaxed">
-                      “{leadTestimonial.quote}”
-                    </blockquote>
-                  </div>
-                  <figcaption className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                    <span className="font-semibold text-slate-900">{leadTestimonial.author}</span>
-                    <span className="text-slate-500">
-                      {leadTestimonial.role} · {leadTestimonial.company}
-                    </span>
-                  </figcaption>
-                </figure>
-              )}
             </div>
           </div>
         </div>

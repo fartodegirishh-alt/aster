@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ADVANTAGES, TESTIMONIALS } from '../data/catalog';
+import { ADVANTAGES } from '../data/catalog';
 
 const QA_PROTOCOL_ROWS = [
   {
@@ -66,62 +66,36 @@ export function WhyChooseUsSection() {
           ))}
         </div>
 
-        {/* Light QA Matrix + Buyer Testimonials */}
-        <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col">
-            <div className="px-6 py-4 bg-[#F7FAFC] border-b border-slate-200 flex items-center justify-between gap-4">
-              <h2 className="font-display text-base font-semibold text-slate-900">
-                Pre-Dispatch Inspection &amp; Testing
-              </h2>
-              <span className="font-mono text-xs font-medium text-[#0284B2]">Talawade QA Lab</span>
-            </div>
-
-            <div className="overflow-x-auto flex-1">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 text-xs text-slate-500">
-                    <th className="py-3 px-5 font-medium">Inspection Gate</th>
-                    <th className="py-3 px-5 font-medium">Method</th>
-                    <th className="py-3 px-5 font-medium">Standard</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
-                  {QA_PROTOCOL_ROWS.map((row) => (
-                    <tr key={row.check}>
-                      <td className="py-3.5 px-5 font-semibold text-slate-900">{row.check}</td>
-                      <td className="py-3.5 px-5 text-slate-600 tabular-nums">{row.method}</td>
-                      <td className="py-3.5 px-5 font-mono text-slate-700 whitespace-nowrap">
-                        {row.standard}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+        {/* Light QA Matrix */}
+        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <div className="px-6 py-4 bg-[#F7FAFC] border-b border-slate-200 flex items-center justify-between gap-4">
+            <h2 className="font-display text-base font-semibold text-slate-900">
+              Pre-Dispatch Inspection &amp; Testing
+            </h2>
+            <span className="font-mono text-xs font-medium text-[#0284B2]">Talawade QA Lab</span>
           </div>
 
-          <div className="lg:col-span-6 grid sm:grid-cols-2 lg:grid-cols-1 gap-5">
-            {TESTIMONIALS.map((testimonial) => (
-              <figure
-                key={testimonial.author}
-                className="p-6 rounded-xl border border-slate-200 bg-white flex flex-col justify-between"
-              >
-                <div>
-                  <div className="text-xs font-mono font-medium text-[#0284B2]">
-                    {testimonial.outcome}
-                  </div>
-                  <blockquote className="mt-2.5 text-sm text-slate-700 leading-relaxed">
-                    “{testimonial.quote}”
-                  </blockquote>
-                </div>
-                <figcaption className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                  <span className="font-semibold text-slate-900">{testimonial.author}</span>
-                  <span className="text-slate-500">
-                    {testimonial.role} · {testimonial.company}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs text-slate-500">
+                  <th className="py-3 px-6 font-medium">Inspection Gate</th>
+                  <th className="py-3 px-6 font-medium">Method</th>
+                  <th className="py-3 px-6 font-medium">Standard</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-xs">
+                {QA_PROTOCOL_ROWS.map((row) => (
+                  <tr key={row.check}>
+                    <td className="py-3.5 px-6 font-semibold text-slate-900">{row.check}</td>
+                    <td className="py-3.5 px-6 text-slate-600 tabular-nums">{row.method}</td>
+                    <td className="py-3.5 px-6 font-mono text-slate-700 whitespace-nowrap">
+                      {row.standard}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

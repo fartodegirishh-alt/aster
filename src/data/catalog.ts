@@ -456,33 +456,6 @@ export const ADVANTAGES: AdvantageItem[] = [
   },
 ];
 
-export interface TestimonialItem {
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-  outcome: string;
-}
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    quote:
-      'Before switching our impulse line manifolds to Aster Engineering, site hydrostatic tests routinely flagged weeping NPT threads from mixed traders. Since standardizing on Aster’s CNC-machined SS316 5-valve manifolds, our last three skid commissions passed first-time hydrotesting.',
-    author: 'Rajesh Kulkarni',
-    role: 'Lead Instrumentation Engineer',
-    company: 'Sahyadri Process Systems Pvt. Ltd., Pune',
-    outcome: '100% first-pass hydrotest across 420+ manifold points',
-  },
-  {
-    quote:
-      'During an unscheduled boiler feedwater shutdown, we needed 60 high-temperature Grafoil needle valves and condensate pots within 48 hours. Aster Engineering machined and pressure-tested the batch directly at their Talawade unit and kept our turnaround on schedule.',
-    author: 'Vikram Deshmukh',
-    role: 'Senior Procurement Manager',
-    company: 'Deccan Energy & Utilities Corp., Maharashtra',
-    outcome: '48-hour emergency dispatch · Zero line leakage',
-  },
-];
-
 export interface TeamMember {
   id: string;
   index: string;
