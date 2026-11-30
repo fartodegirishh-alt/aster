@@ -108,7 +108,7 @@ export function Navbar({
           <div className="flex items-center gap-5 shrink-0">
             <span className="hidden lg:inline-flex items-center gap-1.5 text-slate-500 whitespace-nowrap tabular-nums">
               <Clock className="w-3.5 h-3.5 text-[#0284B2]" aria-hidden="true" />
-              <span>{COMPANY_CONTACT.hours} · Thursday Closed</span>
+              <span>{COMPANY_CONTACT.hours}</span>
             </span>
             <a
               href={COMPANY_CONTACT.whatsappUrl}

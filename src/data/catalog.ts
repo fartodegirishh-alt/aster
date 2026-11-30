@@ -96,6 +96,11 @@ export const PRODUCT_CATALOGS: ProductCatalogMeta[] = [
         label: 'Ball Valves',
         description: 'Quarter-turn instrumentation and process ball valves',
       },
+      {
+        id: 'gauge-valves',
+        label: 'Gauge Valves',
+        description: 'Precision pressure gauge isolation, bleed, and block valves',
+      },
     ],
   },
   {

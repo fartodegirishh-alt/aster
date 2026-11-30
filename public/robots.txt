@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://asterwebsite-mocha.vercel.app/sitemap.xml
+Sitemap: https://astervalves.in/sitemap.xml

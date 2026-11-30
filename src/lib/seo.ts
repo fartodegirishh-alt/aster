@@ -1,6 +1,6 @@
 import { COMPANY_CONTACT, PRODUCTS, type ProductItem } from '../data/catalog';
 
-export const CANONICAL_BASE_URL = 'https://asterwebsite-mocha.vercel.app';
+export const CANONICAL_BASE_URL = 'https://astervalves.in';
 
 export type PageId = 'home' | 'about' | 'products' | 'industries' | 'why-us' | 'contact';
 export type RouteId = PageId | 'admin';
