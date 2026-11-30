@@ -95,7 +95,12 @@ function ProductDetailView({
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Product Media */}
-          <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 rounded-xl border border-slate-200 bg-white overflow-hidden"
+          >
             <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
               <ProductImage
                 src={product.image}
@@ -108,10 +113,15 @@ function ProductDetailView({
               <span className="font-mono font-semibold text-[#D46212]">{product.code}</span>
               <span className="font-medium text-[#0284B2]">{product.category}</span>
             </div>
-          </div>
+          </motion.div>
 
           {/* Product Details & Specifications */}
-          <div className="lg:col-span-7 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-6"
+          >
             <div>
               <div className="text-xs font-semibold text-[#0284B2]">
                 Aster Engineering Pune · {product.category}
@@ -293,7 +303,7 @@ function ProductDetailView({
                 </a>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
 
         {/* Internal Links Between Relevant Product Pages */}
@@ -321,15 +331,20 @@ function ProductDetailView({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedProducts.map((rel) => (
-                <a
+              {relatedProducts.map((rel, idx) => (
+                <motion.a
                   key={rel.id}
                   href={`/products/${rel.id}`}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectRelated(rel.id);
                   }}
-                  className="group rounded-xl border border-slate-200 bg-white p-5 hover:border-[#0284B2] transition-colors flex flex-col justify-between"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.25, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -3 }}
+                  className="group rounded-xl border border-slate-200 bg-white p-5 hover:border-[#0284B2] hover:shadow-md transition-colors flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -346,9 +361,9 @@ function ProductDetailView({
                   </div>
                   <div className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284B2]">
                     <span>View {rel.name} Specifications</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                   </div>
-                </a>
+                </motion.a>
               ))}
             </div>
           </div>
@@ -439,13 +454,21 @@ export function ProductsSection({
                   aria-selected={isActive}
                   type="button"
                   onClick={() => onSelectCategory(category)}
-                  className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2] ${
+                  className={`relative px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2] ${
                     isActive
-                      ? 'bg-[#0284B2] text-white'
+                      ? 'text-white'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-sky-50/70'
                   }`}
                 >
-                  {category}
+                  {isActive && (
+                    <motion.span
+                      layoutId="products-active-category-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-md bg-[#0284B2]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
                 </button>
               );
             })}
@@ -459,16 +482,26 @@ export function ProductsSection({
             const categoryProducts = PRODUCTS.filter((p) => p.category === sectionCategory);
             const definedSections = catalogMeta?.sections ?? [];
 
-            const renderProductCard = (product: ProductItem, headingLevel: 'h3' | 'h4' = 'h3') => {
+            const renderProductCard = (
+              product: ProductItem,
+              headingLevel: 'h3' | 'h4' = 'h3',
+              idx = 0
+            ) => {
               const CardTitleTag = headingLevel;
               return (
               <motion.article
                 key={product.id}
                 layout
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-[#0284B2] hover:shadow-md transition-all min-h-[390px]"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.28,
+                  delay: Math.min(idx * 0.05, 0.25),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                whileHover={{ y: -4 }}
+                className="group flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-[#0284B2] hover:shadow-md transition-colors min-h-[390px]"
               >
                 <a
                   href={`/products/${product.id}`}
@@ -618,7 +651,7 @@ export function ProductsSection({
 
                             {subProducts.length > 0 ? (
                               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {subProducts.map((item) => renderProductCard(item, 'h4'))}
+                                {subProducts.map((item, idx) => renderProductCard(item, 'h4', idx))}
                               </div>
                             ) : (
                               <div className="mt-6 rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center">
@@ -649,7 +682,7 @@ export function ProductsSection({
                     </div>
                   ) : categoryProducts.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {categoryProducts.map((item) => renderProductCard(item, 'h3'))}
+                      {categoryProducts.map((item, idx) => renderProductCard(item, 'h3', idx))}
                     </div>
                   ) : (
                     <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">

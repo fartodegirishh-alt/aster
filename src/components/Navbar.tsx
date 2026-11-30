@@ -302,12 +302,17 @@ export function Navbar({
                     const catalogProducts = PRODUCTS.filter((p) => p.category === catalog.id);
 
                     return (
-                      <button
+                      <motion.button
                         key={catalog.id}
                         type="button"
                         role="menuitem"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.22, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                        whileHover={{ y: -3 }}
+                        whileTap={{ scale: 0.99 }}
                         onClick={() => handleCatalogSelect(catalog.id)}
-                        className={`group w-full h-full text-left rounded-xl border p-6 flex flex-col justify-between transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2] ${
+                        className={`group w-full h-full text-left rounded-xl border p-6 flex flex-col justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2] ${
                           isCatalogSelected
                             ? 'bg-sky-50/70 border-[#0284B2]'
                             : 'bg-[#F7FAFC] border-slate-200 hover:bg-white hover:border-[#0284B2] hover:shadow-sm'
@@ -359,7 +364,7 @@ export function Navbar({
                             aria-hidden="true"
                           />
                         </div>
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>

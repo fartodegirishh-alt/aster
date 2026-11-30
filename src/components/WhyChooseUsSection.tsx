@@ -52,8 +52,9 @@ export function WhyChooseUsSection() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className="p-6 rounded-xl border border-slate-200 bg-white"
+              transition={{ duration: 0.3, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -3 }}
+              className="p-6 rounded-xl border border-slate-200 bg-white hover:border-[#0284B2] hover:shadow-sm transition-colors"
             >
               <div className="font-mono text-xs font-semibold text-[#D46212] tabular-nums">
                 {item.number}.
@@ -85,14 +86,21 @@ export function WhyChooseUsSection() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
-                {QA_PROTOCOL_ROWS.map((row) => (
-                  <tr key={row.check}>
+                {QA_PROTOCOL_ROWS.map((row, idx) => (
+                  <motion.tr
+                    key={row.check}
+                    initial={{ opacity: 0, x: -8 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.26, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                    className="hover:bg-sky-50/40 transition-colors"
+                  >
                     <td className="py-3.5 px-6 font-semibold text-slate-900">{row.check}</td>
                     <td className="py-3.5 px-6 text-slate-600 tabular-nums">{row.method}</td>
                     <td className="py-3.5 px-6 font-mono text-slate-700 whitespace-nowrap">
                       {row.standard}
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { motion } from 'motion/react';
 import {
   CheckCircle2,
   Clock,
@@ -142,7 +143,12 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Facility & Buyer Desk */}
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
             <div>
               <div className="text-xs font-semibold text-[#0284B2]">
                 Direct Sales &amp; Engineering Desk
@@ -235,13 +241,23 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Chat on WhatsApp for Urgent Enquiries</span>
             </a>
-          </div>
+          </motion.div>
 
           {/* Right Column: Validated Firestore-Backed RFQ Form */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
             <div className="rounded-xl border border-slate-200 bg-[#F7FAFC] p-6 sm:p-8">
               {submittedRef ? (
-                <div className="py-6 space-y-6">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="py-6 space-y-6"
+                >
                   <div className="flex items-start gap-3.5">
                     <CheckCircle2 className="w-7 h-7 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
@@ -313,7 +329,7 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                       Submit Another Enquiry
                     </button>
                   </div>
-                </div>
+                </motion.div>
               ) : (
                 <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-5">
                   <div className="pb-4 border-b border-slate-200 flex flex-wrap items-baseline justify-between gap-2">
@@ -501,7 +517,7 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

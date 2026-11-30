@@ -71,8 +71,14 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
             </div>
 
             <div className="mt-8 pt-8 border-t border-slate-200 grid sm:grid-cols-3 gap-6">
-              {CAPABILITY_PILLARS.map((item) => (
-                <div key={item.index}>
+              {CAPABILITY_PILLARS.map((item, idx) => (
+                <motion.div
+                  key={item.index}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.32, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                >
                   <div className="font-mono text-xs font-semibold text-[#D46212] tabular-nums">
                     {item.index}.
                   </div>
@@ -82,7 +88,7 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
                   <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                     {item.description}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
@@ -111,7 +117,7 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
             className="lg:col-span-5 flex"
           >
             <div className="w-full rounded-xl overflow-hidden border border-slate-200 bg-[#F2F7FA] flex flex-col">
-              <div className="relative flex-1 min-h-[280px]">
+              <div className="group relative flex-1 min-h-[280px] overflow-hidden">
                 {!imageFailed ? (
                   <img
                     src={MEDIA_ASSETS.cncFacility}
@@ -122,7 +128,7 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setImageFailed(true)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-100 text-slate-700">

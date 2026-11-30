@@ -14,7 +14,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|src/|sitemap\\.xml$|robots\\.txt$|favicon\\.ico$|favicon\\.png$|favicon-48x48\\.png$|apple-touch-icon\\.png$|google[a-z0-9]+\\.html$).*)",
+      "source": "/((?!api/|assets/|src/|sitemap\\.xml$|robots\\.txt$|site\\.webmanifest$|favicon\\.ico$|favicon\\.png$|favicon-[0-9]+x[0-9]+\\.png$|icon-[0-9]+x[0-9]+\\.png$|apple-touch-icon\\.png$|google[a-z0-9]+\\.html$).*)",
       "destination": "/index.html"
     }
   ]

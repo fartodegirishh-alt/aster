@@ -118,17 +118,26 @@ const FEATURED_PRODUCT_IDS = [
 
 function FeaturedProductCard({
   product,
+  idx = 0,
   onOpenProduct,
   onRequestQuote,
 }: {
   product: (typeof PRODUCTS)[number];
+  idx?: number;
   onOpenProduct: (slug: string) => void;
   onRequestQuote?: (itemLabel: string) => void;
 }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col">
+    <motion.article
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.32, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -4 }}
+      className="group rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col hover:border-[#0284B2] hover:shadow-md transition-colors"
+    >
       <a
         href={`/products/${product.id}`}
         onClick={(e) => {
@@ -147,7 +156,7 @@ function FeaturedProductCard({
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
-            className="w-full h-full object-contain bg-white p-2"
+            className="w-full h-full object-contain bg-white p-2 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-slate-100 text-slate-600">
@@ -221,7 +230,7 @@ function FeaturedProductCard({
           </a>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -425,7 +434,13 @@ export function HeroSection({
       {/* Clean Quick-Directory Cards & ISO 9001:2015 Certification on Home Page */}
       <section className="bg-white py-16 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="mb-12 rounded-xl border border-sky-200 bg-[#F2F7FA] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-12 rounded-xl border border-sky-200 bg-[#F2F7FA] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6"
+          >
             <div className="flex items-start gap-4 max-w-3xl">
               <div className="w-11 h-11 rounded-lg bg-white border border-sky-200 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-6 h-6 text-[#D46212]" aria-hidden="true" />
@@ -457,7 +472,7 @@ export function HeroSection({
               <span>View QA Standards</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
-          </div>
+          </motion.div>
 
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
@@ -482,15 +497,20 @@ export function HeroSection({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {HOME_PAGE_LINKS.map((card) => (
-              <a
+            {HOME_PAGE_LINKS.map((card, idx) => (
+              <motion.a
                 key={card.page}
                 href={`/${card.page}`}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.3, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -3 }}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(card.page);
                 }}
-                className="group text-left p-6 rounded-xl border border-slate-200 bg-[#F7FAFC] hover:bg-white hover:border-[#0284B2] transition-all flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2]"
+                className="group text-left p-6 rounded-xl border border-slate-200 bg-[#F7FAFC] hover:bg-white hover:border-[#0284B2] hover:shadow-sm transition-colors flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2]"
               >
                 <div>
                   <div className="font-mono text-xs font-semibold text-[#D46212] tabular-nums">
@@ -509,7 +529,7 @@ export function HeroSection({
                     aria-hidden="true"
                   />
                 </div>
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>
@@ -546,10 +566,11 @@ export function HeroSection({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredProducts.map((product) => (
+              {featuredProducts.map((product, idx) => (
                 <FeaturedProductCard
                   key={product.id}
                   product={product}
+                  idx={idx}
                   onOpenProduct={(slug) =>
                     onSelectProductSlug ? onSelectProductSlug(slug) : onNavigate('products')
                   }
@@ -569,8 +590,14 @@ export function HeroSection({
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left: CNC Facility Visual & Capabilities */}
-            <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col">
-              <div className="relative h-64 sm:h-72 bg-slate-100 border-b border-slate-200">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col"
+            >
+              <div className="group relative h-64 sm:h-72 bg-slate-100 border-b border-slate-200 overflow-hidden">
                 {!facilityImgFailed ? (
                   <img
                     src={MEDIA_ASSETS.cncFacility}
@@ -581,7 +608,7 @@ export function HeroSection({
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setFacilityImgFailed(true)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-slate-100 text-slate-700">
@@ -627,10 +654,16 @@ export function HeroSection({
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right: Industries Served */}
-            <div className="lg:col-span-6 flex">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 flex"
+            >
               <div className="w-full rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
@@ -695,7 +728,7 @@ export function HeroSection({
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -703,7 +736,13 @@ export function HeroSection({
       {/* Closing Quote Call-to-Action Band */}
       <section className="bg-white py-14 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="rounded-xl border border-slate-200 bg-[#F2F7FA] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="rounded-xl border border-slate-200 bg-[#F2F7FA] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+          >
             <div className="max-w-2xl">
               <div className="text-xs font-semibold text-[#0284B2]">
                 Direct Manufacturer Inquiries · Talawade, Pune
@@ -734,7 +773,7 @@ export function HeroSection({
                 <span>+91 9881233606</span>
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </>
