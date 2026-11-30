@@ -1,6 +1,6 @@
 import { COMPANY_CONTACT, PRODUCTS, type ProductItem } from '../data/catalog';
 
-export const CANONICAL_BASE_URL = 'https://astervalves.in';
+export const CANONICAL_BASE_URL = 'https://www.astervalves.in';
 
 export type PageId = 'home' | 'about' | 'products' | 'industries' | 'why-us' | 'contact';
 export type RouteId = PageId | 'admin';
@@ -13,6 +13,7 @@ export interface RouteState {
 export interface PageMetaConfig {
   title: string;
   description: string;
+  keywords: string;
   breadcrumb: string;
   path: string;
   robots: string;
@@ -22,9 +23,11 @@ export interface PageMetaConfig {
 
 const STATIC_PAGE_META: Record<RouteId, PageMetaConfig> = {
   home: {
-    title: 'Aster Engineering Pune | Industrial Valves, Manifolds & Tube Fittings',
+    title: 'Aster Engineering Pune | Industrial Valves, Manifolds & Instrumentation Fittings',
     description:
-      'Aster Engineering in Talawade, Pune supplies needle, ball, gate, globe & check valves, 2/3/5-way manifolds, double compression tube fittings, condensate pots & pressure snubbers.',
+      'Aster Engineering, Pune, offers industrial valves, needle valves, manifold valves, ball valves, instrumentation fittings, double compression fittings and industrial flow control solutions.',
+    keywords:
+      'Aster Engineering Pune, Aster Valves Pune, Aster Engineering India, Industrial Valves Supplier Pune, Industrial Valves Manufacturer Pune, Instrumentation Valves Supplier',
     breadcrumb: 'Home',
     path: '/',
     robots: 'index, follow',
@@ -33,43 +36,56 @@ const STATIC_PAGE_META: Record<RouteId, PageMetaConfig> = {
   about: {
     title: 'About Aster Engineering Pune | Industrial Valves Manufacturer Since 2006',
     description:
-      'Learn about Aster Engineering (Aster Valves) in Jyotiba Nagar, Talawade, Pune. Precision CNC & VMC machining of industrial valves, manifolds, and fittings since 2006.',
+      'Aster Engineering in Jyotibanagar, Talawade, Pune manufactures stainless steel industrial valves, needle valves, ball valves, manifold valves and double compression tube fittings.',
+    keywords:
+      'Aster Engineering Pune, Aster Engineering India, Industrial Valves Manufacturer Pune, Stainless Steel Valves Supplier, Jyotibanagar Talawade Pune',
     breadcrumb: 'About Us',
     path: '/about',
     robots: 'index, follow',
     ogType: 'website',
+    image: '/src/assets/images/about_cnc_facility_1795783134091.jpg',
   },
   products: {
-    title: 'Valves, Manifolds & Tube Fittings Catalog | Aster Engineering Pune',
+    title: 'Industrial Valves, Manifolds & Tube Fittings | Aster Engineering Pune',
     description:
-      'Browse needle, ball, gate, globe & check valves, 2/3/5-way manifold valves, double compression tube fittings, hydraulic fittings, condensate pots & pressure snubbers.',
+      'Explore ball valves, needle valves, gate, globe & check valves, 2/3/5-way manifold valves, double compression tube fittings, hydraulic fittings, condensate pots & pressure snubbers.',
+    keywords:
+      'Needle Valves, Ball Valves, Gate Valves, Globe Valves, Check Valves, Manifold Valves, 2 Way Manifold Valves, 3 Way Manifold Valves, 5 Way Manifold Valves, Double Compression Tube Fittings, Instrumentation Tube Fittings, Hydraulic Fittings, Condensate Pots, Pressure Snubbers',
     breadcrumb: 'Our Products',
     path: '/products',
     robots: 'index, follow',
     ogType: 'website',
+    image: '/src/assets/images/product_valves_manifolds_1795783133726.jpg',
   },
   industries: {
-    title: 'Industries Served | Oil & Gas, Chemical & Power Valves – Aster Engineering',
+    title: 'Industries Served | High Pressure Industrial Valves Supplier – Aster Valves Pune',
     description:
-      'Alloy-matched valves, manifolds, and tube fittings for oil & gas, chemical processing, power generation, and process instrumentation plants across India.',
+      'Stainless steel valves, high pressure industrial valves, manifold valves and instrumentation tube fittings for oil & gas, chemical, power and process plants across India.',
+    keywords:
+      'Aster Industrial Valves, Stainless Steel Valves Supplier, High Pressure Industrial Valves, Instrumentation Fittings Supplier in Pune, Manifold Valve Supplier in Pune',
     breadcrumb: 'Industries',
     path: '/industries',
     robots: 'index, follow',
     ogType: 'website',
+    image: '/src/assets/images/industries_plant_piping_1795783134805.jpg',
   },
   'why-us': {
-    title: 'Why Choose Aster Engineering | 100% Hydrotested Valves in Pune',
+    title: 'Why Choose Aster Engineering | 100% Tested Instrumentation Valves Pune',
     description:
-      'In-house CNC machining in Talawade, Pune with 100% hydrostatic & pneumatic seat testing, Go/No-Go thread gauging, and EN 10204 3.1 traceability.',
+      'In-house CNC machining in Talawade, Pune with 100% hydrostatic and pneumatic testing, Go/No-Go thread gauging, and heat-code traceable valves and tube fittings.',
+    keywords:
+      'Aster Engineering Pune, Industrial Valve Supplier in Pune, Needle Valve Supplier in Pune, High Pressure Industrial Valves, Stainless Steel Valves Supplier',
     breadcrumb: 'Why Choose Us',
     path: '/why-us',
     robots: 'index, follow',
     ogType: 'website',
   },
   contact: {
-    title: 'Contact Aster Engineering Pune | Request Valve & Manifold Quote',
+    title: 'Contact Aster Engineering Pune | Industrial Valve & Manifold Supplier',
     description:
-      'Contact Aster Engineering at Gat No. 78, Jyotiba Nagar, Talawade, Pune (+91 9881233606) for factory quotations on valves, manifolds, and fittings.',
+      'Contact Aster Engineering at Gat No. 78, Jyotibanagar, Talawade, Pune, Maharashtra, India for quotations on needle valves, ball valves, manifolds and instrumentation fittings.',
+    keywords:
+      'Aster Engineering Pune, Industrial Valve Supplier in Pune, Instrumentation Fittings Supplier in Pune, Manifold Valve Supplier in Pune, Talawade Pune',
     breadcrumb: 'Contact Us',
     path: '/contact',
     robots: 'index, follow',
@@ -78,6 +94,7 @@ const STATIC_PAGE_META: Record<RouteId, PageMetaConfig> = {
   admin: {
     title: 'Sales Enquiries Portal | Aster Engineering',
     description: 'Internal sales enquiry management portal for Aster Engineering.',
+    keywords: 'Aster Engineering Admin',
     breadcrumb: 'Sales Enquiries Portal',
     path: '/admin',
     robots: 'noindex, nofollow',
@@ -94,6 +111,7 @@ export function getRouteMeta(route: RouteState): { meta: PageMetaConfig; product
         meta: {
           title: product.seoTitle,
           description: product.seoDescription,
+          keywords: `${product.name}, ${product.category}, ${product.materials}, Aster Engineering Pune, Aster Valves Pune, Industrial Valves Supplier Pune`,
           breadcrumb: product.name,
           path: `/products/${product.id}`,
           robots: 'index, follow',
@@ -152,6 +170,7 @@ export function applySeoForRoute(route: RouteState): PageMetaConfig {
   upsertCanonical(canonicalUrl);
 
   upsertMeta('name', 'description', meta.description);
+  upsertMeta('name', 'keywords', meta.keywords);
   upsertMeta('name', 'robots', meta.robots);
 
   upsertMeta('property', 'og:type', meta.ogType ?? 'website');
@@ -164,7 +183,7 @@ export function applySeoForRoute(route: RouteState): PageMetaConfig {
   upsertMeta('name', 'twitter:description', meta.description);
   upsertMeta('name', 'twitter:image', ogImage);
 
-  // Build route-specific Schema.org structured data using only verified company/catalog facts
+  // Build route-specific Schema.org @graph without duplicating base Organization/LocalBusiness/WebSite
   const graph: Record<string, unknown>[] = [];
 
   if (route.page !== 'home' && route.page !== 'admin') {
@@ -193,16 +212,16 @@ export function applySeoForRoute(route: RouteState): PageMetaConfig {
     }
 
     graph.push({
-      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
       itemListElement: breadcrumbItems,
     });
   }
 
   if (product) {
     graph.push({
-      '@context': 'https://schema.org',
       '@type': 'Product',
+      '@id': `${canonicalUrl}#product`,
       name: product.name,
       sku: product.code,
       category: product.category,
@@ -214,11 +233,7 @@ export function applySeoForRoute(route: RouteState): PageMetaConfig {
         name: 'Aster Engineering',
       },
       manufacturer: {
-        '@type': 'Organization',
-        name: 'Aster Engineering',
-        url: `${CANONICAL_BASE_URL}/`,
-        telephone: COMPANY_CONTACT.phoneMobile,
-        email: COMPANY_CONTACT.email,
+        '@id': `${CANONICAL_BASE_URL}/#organization`,
       },
       material: product.materials,
       additionalProperty: [
@@ -259,22 +274,50 @@ export function applySeoForRoute(route: RouteState): PageMetaConfig {
     });
   } else if (route.page === 'products' && PRODUCTS.length > 0) {
     graph.push({
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Aster Engineering Industrial Valves, Manifolds & Tube Fittings',
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collection`,
       url: canonicalUrl,
-      numberOfItems: PRODUCTS.length,
-      itemListElement: PRODUCTS.map((item, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        url: `${CANONICAL_BASE_URL}/products/${item.id}`,
-        name: item.name,
-      })),
+      name: meta.title,
+      description: meta.description,
+      isPartOf: {
+        '@id': `${CANONICAL_BASE_URL}/#website`,
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        name: 'Aster Engineering Industrial Valves, Manifolds & Tube Fittings',
+        numberOfItems: PRODUCTS.length,
+        itemListElement: PRODUCTS.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `${CANONICAL_BASE_URL}/products/${item.id}`,
+          name: item.name,
+        })),
+      },
+    });
+  } else if (route.page === 'contact') {
+    graph.push({
+      '@type': 'ContactPage',
+      '@id': `${canonicalUrl}#contactpage`,
+      url: canonicalUrl,
+      name: meta.title,
+      description: meta.description,
+      mainEntity: {
+        '@id': `${CANONICAL_BASE_URL}/#localbusiness`,
+      },
+      about: {
+        '@type': 'Organization',
+        name: 'Aster Engineering',
+        email: COMPANY_CONTACT.email,
+        telephone: COMPANY_CONTACT.phoneMobile,
+      },
     });
   }
 
   if (graph.length > 0) {
-    upsertDynamicJsonLd(graph.length === 1 ? graph[0] : graph);
+    upsertDynamicJsonLd({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
   } else {
     const existing = document.head.querySelector(
       'script[type="application/ld+json"][data-seo-dynamic="true"]'

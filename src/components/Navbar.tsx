@@ -150,6 +150,8 @@ export function Navbar({
             <img
               src={MEDIA_ASSETS.logo}
               alt="Aster Engineering Logo"
+              width={621}
+              height={360}
               className="h-9 sm:h-11 w-auto object-contain shrink-0"
             />
             <div className="flex flex-col">

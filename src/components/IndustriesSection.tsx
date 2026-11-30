@@ -89,6 +89,8 @@ export function IndustriesSection({ onRequestIndustryQuote }: IndustriesSectionP
                 <img
                   src={MEDIA_ASSETS.industriesPlant}
                   alt="Stainless steel instrumentation manifolds and process piping inside industrial plant supplied by Aster Engineering Pune"
+                  width={1376}
+                  height={768}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"

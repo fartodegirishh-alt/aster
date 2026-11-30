@@ -248,9 +248,9 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
                       <div className="text-xs font-mono text-emerald-700 font-semibold">
                         Enquiry Saved · Reference {submittedRef}
                       </div>
-                      <h3 className="mt-1 font-display text-2xl font-bold text-slate-900">
+                      <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
                         Thank you, {form.name}
-                      </h3>
+                      </h2>
                       <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                         Your quotation request has been received and stored in the Aster Engineering
                         enquiry database. Our team will respond within one business day. You can
@@ -317,9 +317,9 @@ export function ContactSection({ preselectedProduct }: ContactSectionProps) {
               ) : (
                 <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-5">
                   <div className="pb-4 border-b border-slate-200 flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl font-bold text-slate-900">
+                    <h2 className="font-display text-xl font-bold text-slate-900">
                       Enquiry &amp; RFQ Form
-                    </h3>
+                    </h2>
                     <span className="text-xs text-[#0284B2] font-medium">
                       Response within 1 business day
                     </span>

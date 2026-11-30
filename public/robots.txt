@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /src/assets/
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://astervalves.in/sitemap.xml
+Sitemap: https://www.astervalves.in/sitemap.xml

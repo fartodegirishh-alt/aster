@@ -1,4 +1,17 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "astervalves.in"
+        }
+      ],
+      "destination": "https://www.astervalves.in/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|src/|sitemap\\.xml$|robots\\.txt$|google[a-z0-9]+\\.html$).*)",

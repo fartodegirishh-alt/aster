@@ -20,7 +20,11 @@ function TeamPhotoCard({ member, idx }: { member: TeamMember; idx: number }) {
         {hasPhoto ? (
           <img
             src={member.photo}
-            alt={`${member.name} – ${member.role} at Aster Engineering`}
+            alt={`${member.name} – ${member.role} at Aster Engineering Pune`}
+            width={600}
+            height={800}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImageFailed(true)}
             className="w-full h-full object-cover object-top"

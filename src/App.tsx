@@ -204,6 +204,7 @@ export default function App() {
                     selectedProductSlug={route.productSlug}
                     onSelectProductSlug={navigateToProduct}
                     onSelectProductForQuote={handleRequestQuoteWithItem}
+                    onNavigate={navigateToPage}
                   />
                 )}
 

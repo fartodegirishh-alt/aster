@@ -9,6 +9,8 @@ import {
   type ProductItem,
 } from '../data/catalog';
 
+import type { PageId } from './HeroSection';
+
 interface ProductsSectionProps {
   activeCategory: ProductCategory;
   onSelectCategory: (category: ProductCategory) => void;
@@ -16,6 +18,7 @@ interface ProductsSectionProps {
   selectedProductSlug?: string;
   onSelectProductSlug: (productSlug?: string) => void;
   onSelectProductForQuote: (productName: string) => void;
+  onNavigate?: (pageId: PageId) => void;
 }
 
 function ProductImage({
@@ -42,6 +45,8 @@ function ProductImage({
     <img
       src={src}
       alt={alt}
+      width={1200}
+      height={896}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       referrerPolicy="no-referrer"
@@ -56,11 +61,13 @@ function ProductDetailView({
   onBackToCatalog,
   onSelectRelated,
   onSelectProductForQuote,
+  onNavigate,
 }: {
   product: ProductItem;
   onBackToCatalog: () => void;
   onSelectRelated: (slug: string) => void;
   onSelectProductForQuote: (productName: string) => void;
+  onNavigate?: (pageId: PageId) => void;
 }) {
   const relatedProducts = product.relatedIds
     .map((id) => PRODUCTS.find((p) => p.id === id))
@@ -231,6 +238,61 @@ function ProductDetailView({
                 <span>Browse All Valves &amp; Fittings</span>
               </a>
             </div>
+
+            {onNavigate && (
+              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
+                <span className="font-semibold text-slate-800">Explore Related Pages:</span>
+                <a
+                  href="/industries"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('industries');
+                  }}
+                  className="text-[#0284B2] hover:text-[#03698E] font-medium"
+                >
+                  Process Industries
+                </a>
+                <span aria-hidden="true" className="text-slate-300">
+                  ·
+                </span>
+                <a
+                  href="/why-us"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('why-us');
+                  }}
+                  className="text-[#0284B2] hover:text-[#03698E] font-medium"
+                >
+                  Talawade QA &amp; Testing
+                </a>
+                <span aria-hidden="true" className="text-slate-300">
+                  ·
+                </span>
+                <a
+                  href="/about"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('about');
+                  }}
+                  className="text-[#0284B2] hover:text-[#03698E] font-medium"
+                >
+                  Pune Manufacturing Facility
+                </a>
+                <span aria-hidden="true" className="text-slate-300">
+                  ·
+                </span>
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }}
+                  className="text-[#D46212] hover:text-[#B8510B] font-medium"
+                >
+                  Direct Sales Desk
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
@@ -303,6 +365,7 @@ export function ProductsSection({
   selectedProductSlug,
   onSelectProductSlug,
   onSelectProductForQuote,
+  onNavigate,
 }: ProductsSectionProps) {
   useEffect(() => {
     if (!activeSection || selectedProductSlug) return;
@@ -326,6 +389,7 @@ export function ProductsSection({
         onBackToCatalog={() => onSelectProductSlug(undefined)}
         onSelectRelated={(slug) => onSelectProductSlug(slug)}
         onSelectProductForQuote={onSelectProductForQuote}
+        onNavigate={onNavigate}
       />
     );
   }
@@ -395,7 +459,9 @@ export function ProductsSection({
             const categoryProducts = PRODUCTS.filter((p) => p.category === sectionCategory);
             const definedSections = catalogMeta?.sections ?? [];
 
-            const renderProductCard = (product: ProductItem) => (
+            const renderProductCard = (product: ProductItem, headingLevel: 'h3' | 'h4' = 'h3') => {
+              const CardTitleTag = headingLevel;
+              return (
               <motion.article
                 key={product.id}
                 layout
@@ -428,7 +494,7 @@ export function ProductsSection({
                       </span>
                     </div>
 
-                    <h3 className="mt-1.5 font-display text-lg font-bold text-slate-900 leading-snug">
+                    <CardTitleTag className="mt-1.5 font-display text-lg font-bold text-slate-900 leading-snug">
                       <a
                         href={`/products/${product.id}`}
                         onClick={(e) => {
@@ -439,7 +505,7 @@ export function ProductsSection({
                       >
                         {product.name}
                       </a>
-                    </h3>
+                    </CardTitleTag>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">
                       {product.summary}
                     </p>
@@ -482,7 +548,8 @@ export function ProductsSection({
                   </div>
                 </div>
               </motion.article>
-            );
+              );
+            };
 
             return (
               <div
@@ -551,7 +618,7 @@ export function ProductsSection({
 
                             {subProducts.length > 0 ? (
                               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {subProducts.map(renderProductCard)}
+                                {subProducts.map((item) => renderProductCard(item, 'h4'))}
                               </div>
                             ) : (
                               <div className="mt-6 rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center">
@@ -582,7 +649,7 @@ export function ProductsSection({
                     </div>
                   ) : categoryProducts.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {categoryProducts.map(renderProductCard)}
+                      {categoryProducts.map((item) => renderProductCard(item, 'h3'))}
                     </div>
                   ) : (
                     <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">

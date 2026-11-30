@@ -57,14 +57,15 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
               <div className="mt-5 space-y-4 text-base text-slate-600 leading-relaxed max-w-2xl">
                 <p>
                   Established in 2006, Aster Engineering is a trusted manufacturer and supplier of
-                  high-quality industrial valves, manifolds and fittings. Operating from Jyotiba
-                  Nagar, Talawade, Pune, we proudly serve oil &amp; gas, chemical, power and
-                  instrumentation industries.
+                  high-quality industrial valves, manifolds and instrumentation tube fittings.
+                  Operating from Gat No. 78, Jyotibanagar, Talawade, Pune, Maharashtra, India, we
+                  serve oil &amp; gas, chemical, power and process instrumentation industries.
                 </p>
                 <p>
-                  Customer satisfaction is our top priority. We focus on delivering leak-proof
-                  reliability, tight machining tolerances, full material traceability, and dependable
-                  lead times for both plant maintenance and OEM projects.
+                  We supply stainless steel needle valves, ball valves, gate, globe &amp; check
+                  valves, 2/3/5-way manifold valves, double compression tube fittings, hydraulic
+                  fittings, condensate pots and pressure snubbers with tight machining tolerances,
+                  full material traceability, and dependable lead times.
                 </p>
               </div>
             </div>
@@ -115,6 +116,8 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
                   <img
                     src={MEDIA_ASSETS.cncFacility}
                     alt="Multi-axis CNC turning center machining stainless steel valve body inside Aster Engineering Talawade Pune facility"
+                    width={1200}
+                    height={896}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"

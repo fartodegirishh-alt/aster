@@ -141,6 +141,8 @@ function FeaturedProductCard({
           <img
             src={product.image}
             alt={product.imageAlt}
+            width={1200}
+            height={896}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
@@ -352,6 +354,8 @@ export function HeroSection({
                   <img
                     src={MEDIA_ASSETS.hero}
                     alt="Precision CNC-machined SS316 needle valves, 5-way manifolds, and double compression tube fittings manufactured by Aster Engineering Pune"
+                    width={1376}
+                    height={768}
                     fetchPriority="high"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -443,14 +447,17 @@ export function HeroSection({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('why-us')}
+            <a
+              href="/why-us"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('why-us');
+              }}
               className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#0284B2] bg-white hover:bg-sky-50 border border-sky-200 hover:border-[#0284B2] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start md:self-center"
             >
               <span>View QA Standards</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -462,22 +469,28 @@ export function HeroSection({
                 What We Manufacture &amp; Deliver
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
+            <a
+              href="/about"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('about');
+              }}
               className="text-sm font-semibold text-[#D46212] hover:text-[#B8510B] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <span>Read About Our Company</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {HOME_PAGE_LINKS.map((card) => (
-              <button
+              <a
                 key={card.page}
-                type="button"
-                onClick={() => onNavigate(card.page)}
+                href={`/${card.page}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(card.page);
+                }}
                 className="group text-left p-6 rounded-xl border border-slate-200 bg-[#F7FAFC] hover:bg-white hover:border-[#0284B2] transition-all flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2]"
               >
                 <div>
@@ -497,7 +510,7 @@ export function HeroSection({
                     aria-hidden="true"
                   />
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -520,14 +533,17 @@ export function HeroSection({
                   process control up to 10,000 PSI.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('products')}
+              <a
+                href="/products"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('products');
+                }}
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#0284B2] hover:bg-[#03698E] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>View Full Product Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
+              </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -560,6 +576,8 @@ export function HeroSection({
                   <img
                     src={MEDIA_ASSETS.cncFacility}
                     alt="Aster Engineering Talawade Pune CNC and VMC machining center"
+                    width={1200}
+                    height={896}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -583,9 +601,9 @@ export function HeroSection({
                   <div className="text-xs font-semibold text-[#0284B2]">
                     In-House Manufacturing · Talawade, Pune
                   </div>
-                  <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                  <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                     Machined, Gauged &amp; Hydrotested Under One Roof
-                  </h3>
+                  </h2>
                   <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
                     Every valve body, manifold block, and ferrule nut is turned from mill-certified
                     bar stock and subjected to 1.5× shell hydrotesting and Go/No-Go thread checks
@@ -597,14 +615,17 @@ export function HeroSection({
                   <div className="text-xs text-slate-500 tabular-nums">
                     EN 10204 3.1 Traceability · 48–72 hr Standard Dispatch
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('why-us')}
+                  <a
+                    href="/why-us"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('why-us');
+                    }}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D46212] hover:text-[#B8510B] whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>Explore Quality Standards</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
@@ -617,17 +638,20 @@ export function HeroSection({
                     <div className="text-xs font-semibold text-[#0284B2]">
                       Industries We Serve
                     </div>
-                    <h3 className="mt-1 font-display text-lg font-semibold text-slate-900">
+                    <h2 className="mt-1 font-display text-lg font-semibold text-slate-900">
                       Built for Critical Process Plants
-                    </h3>
+                    </h2>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('industries')}
+                  <a
+                    href="/industries"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('industries');
+                    }}
                     className="text-xs font-semibold text-[#D46212] hover:text-[#B8510B] whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     All Sectors
-                  </button>
+                  </a>
                 </div>
 
                 <div className="divide-y divide-slate-100">

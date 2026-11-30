@@ -30,6 +30,8 @@ export function Footer({ onNavigate, onSelectProductSlug }: FooterProps) {
               <img
                 src={MEDIA_ASSETS.logo}
                 alt="Aster Engineering Talawade Pune Logo"
+                width={621}
+                height={360}
                 loading="lazy"
                 decoding="async"
                 className="h-10 w-auto object-contain shrink-0"
@@ -128,6 +130,7 @@ export function Footer({ onNavigate, onSelectProductSlug }: FooterProps) {
               <div className="pt-2">
                 <a
                   href="/admin"
+                  rel="nofollow"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('admin');
