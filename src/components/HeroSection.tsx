@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'motion/react';
-import { ArrowRight, ArrowUpRight, FileText, Phone, ShieldCheck } from 'lucide-react';
-import { INDUSTRIES, MEDIA_ASSETS, PRODUCTS } from '../data/catalog';
+import { AnimatePresence, motion, useInView } from 'motion/react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  Phone,
+  ShieldCheck,
+} from 'lucide-react';
+import { HERO_SLIDES, INDUSTRIES, MEDIA_ASSETS, PRODUCTS } from '../data/catalog';
 import { TeamSection } from './TeamSection';
 
 export type PageId = 'home' | 'about' | 'products' | 'industries' | 'why-us' | 'contact';
@@ -239,8 +247,31 @@ export function HeroSection({
   onRequestQuote,
   onSelectProductSlug,
 }: HeroSectionProps) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [isSlideshowPaused, setIsSlideshowPaused] = useState(false);
+  const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
   const [facilityImgFailed, setFacilityImgFailed] = useState(false);
+
+  const slides = HERO_SLIDES;
+  const activeSlide = slides[slideIndex] ?? slides[0];
+  const currentSlideFailed = Boolean(failedSlides[slideIndex]);
+
+  useEffect(() => {
+    if (slides.length <= 1 || isSlideshowPaused) return;
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % slides.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [slides.length, isSlideshowPaused]);
+
+  const goToPrevSlide = () => {
+    setSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const goToNextSlide = () => {
+    setSlideIndex((prev) => (prev + 1) % slides.length);
+  };
+
   const matchedFeatured = PRODUCTS.filter((p) => FEATURED_PRODUCT_IDS.includes(p.id));
   const featuredProducts = matchedFeatured.length > 0 ? matchedFeatured : PRODUCTS.slice(0, 4);
 
@@ -357,19 +388,32 @@ export function HeroSection({
               transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 flex"
             >
-              <div className="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm min-h-[280px] sm:min-h-[360px] lg:h-full">
-                {!imageFailed ? (
-                  <img
-                    src={MEDIA_ASSETS.hero}
-                    alt="Precision CNC-machined SS316 needle valves, 5-way manifolds, and double compression tube fittings manufactured by Aster Engineering Pune"
-                    width={1376}
-                    height={768}
-                    fetchPriority="high"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImageFailed(true)}
-                    className="w-full h-full object-cover"
-                  />
+              <div
+                onMouseEnter={() => setIsSlideshowPaused(true)}
+                onMouseLeave={() => setIsSlideshowPaused(false)}
+                className="group relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm min-h-[280px] sm:min-h-[360px] lg:h-full"
+              >
+                {!currentSlideFailed ? (
+                  <AnimatePresence mode="sync" initial={false}>
+                    <motion.img
+                      key={activeSlide.src}
+                      src={activeSlide.src}
+                      alt={activeSlide.alt}
+                      width={1376}
+                      height={768}
+                      fetchPriority={slideIndex === 0 ? 'high' : 'auto'}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      initial={{ opacity: 0, scale: 1.03 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                      onError={() =>
+                        setFailedSlides((prev) => ({ ...prev, [slideIndex]: true }))
+                      }
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  </AnimatePresence>
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-100 text-slate-700">
                     <span className="font-display text-lg font-semibold">
@@ -380,14 +424,65 @@ export function HeroSection({
                     </span>
                   </div>
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
-                <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-medium text-white">
-                    5-Valve Manifolds, Needle Valves &amp; Twin-Ferrule Fittings
-                  </span>
-                  <span className="font-mono text-orange-300 tabular-nums">
-                    ASME B16.34 · MSS SP-99
-                  </span>
+
+                {slides.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={goToPrevSlide}
+                      aria-label="Previous slide"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goToNextSlide}
+                      aria-label="Next slide"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </>
+                )}
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 text-xs z-10">
+                  <div className="flex flex-col gap-0.5 min-w-0">
+                    <span className="font-medium text-white truncate">
+                      {activeSlide.caption}
+                    </span>
+                    <span className="font-mono text-orange-300 tabular-nums">
+                      {activeSlide.standard}
+                    </span>
+                  </div>
+
+                  {slides.length > 1 && (
+                    <div
+                      className="flex items-center gap-1.5"
+                      role="tablist"
+                      aria-label="Hero showcase slides"
+                    >
+                      {slides.map((slide, idx) => {
+                        const isActive = idx === slideIndex;
+                        return (
+                          <button
+                            key={slide.src}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
+                            onClick={() => setSlideIndex(idx)}
+                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                              isActive
+                                ? 'w-6 bg-[#D46212]'
+                                : 'w-2 bg-white/50 hover:bg-white/85'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.div>

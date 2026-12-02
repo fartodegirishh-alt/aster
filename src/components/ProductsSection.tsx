@@ -540,7 +540,7 @@ export function ProductsSection({
                       </a>
                     </CardTitleTag>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">
-                      {product.summary}
+                      {product.cardSummary ?? product.summary}
                     </p>
 
                     <div className="mt-3.5 pt-3 border-t border-slate-100 space-y-1 text-xs text-slate-600">

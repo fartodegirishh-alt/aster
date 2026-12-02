@@ -36,6 +36,45 @@ export const MEDIA_ASSETS = {
   industriesPlant: '/src/assets/images/industries_plant_piping_1795783134805.jpg',
 };
 
+export interface HeroSlide {
+  src: string;
+  alt: string;
+  caption: string;
+  standard: string;
+}
+
+/**
+ * Hero Slideshow Images (auto-advances every 4.5 seconds).
+ * Add, remove, or reorder slide entries here—any new image placed in `public/assets/`
+ * or `src/assets/` can be listed below.
+ */
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: '/assets/aistudio/Gemini_Generated_Image_f1aioof1aioof1ai_7e46904b.png',
+    alt: 'Precision CNC-machined SS316 needle valves, 5-way manifolds, and double compression tube fittings manufactured by Aster Engineering Pune',
+    caption: '5-Valve Manifolds, Needle Valves & Twin-Ferrule Fittings',
+    standard: 'ASME B16.34 · MSS SP-99',
+  },
+  {
+    src: '/src/assets/images/product_valves_manifolds_1795783133726.jpg',
+    alt: 'High-pressure stainless steel instrumentation valves and multi-port valve manifolds by Aster Engineering Pune',
+    caption: 'Instrumentation Ball, Needle & Multi-Way Manifolds',
+    standard: 'Up to 10,000 PSI · Hydrotested',
+  },
+  {
+    src: '/src/assets/images/product_tube_fittings_1795783133327.jpg',
+    alt: 'Double compression twin-ferrule stainless steel tube fittings and connectors by Aster Engineering',
+    caption: 'Double Compression Tube Fittings & Connectors',
+    standard: 'Metric & Fractional ODT',
+  },
+  {
+    src: '/src/assets/images/about_cnc_facility_1795783134091.jpg',
+    alt: 'In-house CNC and VMC precision machining center at Aster Engineering Talawade Pune',
+    caption: 'In-House CNC & VMC Machining Floor · Talawade, Pune',
+    standard: 'ISO 9001:2015 · ±0.01 mm',
+  },
+];
+
 export type ProductCategory =
   | 'All'
   | 'Instrumentation Valves'
@@ -52,6 +91,7 @@ export interface ProductItem {
   seoDescription: string;
   imageAlt: string;
   summary: string;
+  cardSummary?: string;
   pressureRating: string;
   tempRange?: string;
   materials: string;
@@ -100,6 +140,11 @@ export const PRODUCT_CATALOGS: ProductCatalogMeta[] = [
         id: 'gauge-valves',
         label: 'Gauge Valves',
         description: 'Precision pressure gauge isolation, bleed, and block valves',
+      },
+      {
+        id: 'needle-valves',
+        label: 'Needle Valves',
+        description: 'Tapered-stem precision throttling and bubble-tight shut-off valves',
       },
     ],
   },
@@ -350,6 +395,51 @@ export const PRODUCTS: ProductItem[] = [
       'two-way-ball-valve-double-ferrule-tube-ends',
     ],
     image: '/assets/aistudio/image_0e593bd7.png',
+  },
+  {
+    id: 'needle-valves-screwed-bonnet-male-female-ends',
+    code: 'AE-NV-SB-MF',
+    category: 'Instrumentation Valves',
+    section: 'needle-valves',
+    name: 'Needle Valves – Screwed Bonnet Design, Male × Female Ends',
+    seoTitle:
+      'Needle Valves Screwed Bonnet Design Male × Female Ends Pune | 6000 PSIG – Aster Engineering',
+    seoDescription:
+      'Needle Valve with Screwed Bonnet Design and Male × Female NPT, BSPP, BSPT & SW ends rated up to 6000 psig in CS, SS 304, SS 316, Duplex, Super Duplex, Inconel 625/825 & Hastelloy C276. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Needle Valves Screwed Bonnet Design Male × Female Ends in stainless steel with T-bar handles by Aster Engineering Pune',
+    summary:
+      'The Needle Valve features a tapered needle-shaped stem that gradually enters or withdraws from the valve seat, allowing fine and repeatable flow adjustment. The screwed bonnet design securely retains the stem assembly and packing components, ensuring reliable performance and maintenance.',
+    cardSummary:
+      'Needle Valves with a screwed bonnet design and Male × Female end connections are engineered for precise flow regulation and dependable shut-off in instrumentation and process systems.',
+    pressureRating: 'Up to 6000 psig',
+    materials:
+      'CS, SS 304, SS 316, Duplex, Super Duplex, Inconel 625, Inconel 825, Hastelloy C276',
+    endConnections: 'Male × Female Ends — NPT, BSPP, BSPT, SW',
+    standards: 'Heat-code traceable · 100% tested',
+    features: [
+      'Robust screwed bonnet construction for reliable service.',
+      'Precise flow regulation through tapered needle stem design.',
+      'Bubble-tight shut-off capability.',
+      'Male × Female threaded end connections for simple installation.',
+      'Non-rotating stem tip minimizes seat wear and extends service life.',
+      'Blow-out resistant stem design for enhanced safety.',
+      'Replaceable packing for easy maintenance and extended valve life.',
+    ],
+    applications: [
+      'Instrument Isolation',
+      'Sampling Systems',
+      'Hydraulic & Pneumatic Systems',
+      'Oil & Gas Processing',
+      'Chemical & Petrochemical Plants',
+      'Power Generation',
+    ],
+    relatedIds: [
+      'two-way-ball-valve-pn-400-screwed-ends',
+      'two-way-ball-valve-double-ferrule-tube-ends',
+      'three-way-switching-service-ball-valve',
+    ],
+    image: '/assets/aistudio/Gemini_Generated_Image_hg0vfxhg0vfxhg0v_067a81e4.png',
   },
 ];
 
