@@ -29,7 +29,7 @@ export const COMPANY_CONTACT: CompanyContact = {
 
 export const MEDIA_ASSETS = {
   logo: '/assets/aistudio/1000196639_e2a386cdee2dbf5b166cb2f2520529de-10_2_2025__9_37_18_AM_9c014ee4.png',
-  hero: '/src/assets/images/hero_valve_precision_1795783133399.jpg',
+  hero: '/assets/aistudio/Gemini_Generated_Image_f1aioof1aioof1ai_7e46904b.png',
   cncFacility: '/src/assets/images/about_cnc_facility_1795783134091.jpg',
   valvesManifolds: '/src/assets/images/product_valves_manifolds_1795783133726.jpg',
   tubeFittings: '/src/assets/images/product_tube_fittings_1795783133327.jpg',
