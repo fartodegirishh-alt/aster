@@ -13,7 +13,7 @@ import {
 import { COMPANY_CONTACT } from '../data/catalog';
 import { submitEnquiry, type EnquiryCategory } from '../lib/enquiries';
 
-const ENQUIRY_CATEGORIES: EnquiryCategory[] = ['Valves', 'Manifolds', 'Fittings & Tubes'];
+const ENQUIRY_CATEGORIES: EnquiryCategory[] = ['Valves', 'Manifolds', 'Tube Fittings & Connectors'];
 
 interface ContactSectionProps {
   preselectedProduct: string;

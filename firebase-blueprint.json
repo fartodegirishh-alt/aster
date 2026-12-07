@@ -40,7 +40,7 @@
         "category": {
           "type": "string",
           "description": "Product group selected by the buyer.",
-          "enum": ["Valves", "Manifolds", "Fittings & Tubes"]
+          "enum": ["Valves", "Manifolds", "Tube Fittings & Connectors", "Fittings & Tubes"]
         },
         "material": {
           "type": "string",

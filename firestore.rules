@@ -94,7 +94,7 @@ service cloud.firestore {
         && data.phone.size() >= 7
         && data.phone.size() <= 30
         && data.category is string
-        && data.category in ['Valves', 'Manifolds', 'Fittings & Tubes']
+        && data.category in ['Valves', 'Manifolds', 'Tube Fittings & Connectors', 'Fittings & Tubes']
         && data.material is string
         && data.material.size() >= 1
         && data.material.size() <= 80

@@ -296,7 +296,7 @@ export function HeroSection({
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-12 lg:pt-16 lg:pb-16">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy Column */}
             <div className="lg:col-span-6 flex flex-col justify-center py-2">
               <motion.div
@@ -386,12 +386,12 @@ export function HeroSection({
               initial={{ opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 flex"
+              className="lg:col-span-6 flex items-center justify-center"
             >
               <div
                 onMouseEnter={() => setIsSlideshowPaused(true)}
                 onMouseLeave={() => setIsSlideshowPaused(false)}
-                className="group relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm min-h-[280px] sm:min-h-[360px] lg:h-full"
+                className="group relative w-full max-w-[340px] sm:max-w-[380px] mx-auto aspect-[3/4] rounded-xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm"
               >
                 {!currentSlideFailed ? (
                   <AnimatePresence mode="sync" initial={false}>
@@ -399,8 +399,8 @@ export function HeroSection({
                       key={activeSlide.src}
                       src={activeSlide.src}
                       alt={activeSlide.alt}
-                      width={1376}
-                      height={768}
+                      width={3072}
+                      height={4096}
                       fetchPriority={slideIndex === 0 ? 'high' : 'auto'}
                       decoding="async"
                       referrerPolicy="no-referrer"
@@ -411,7 +411,12 @@ export function HeroSection({
                       onError={() =>
                         setFailedSlides((prev) => ({ ...prev, [slideIndex]: true }))
                       }
-                      className="absolute inset-0 w-full h-full object-cover"
+                      style={
+                        activeSlide.objectPosition
+                          ? { objectPosition: activeSlide.objectPosition }
+                          : undefined
+                      }
+                      className={`absolute inset-0 w-full h-full object-cover ${activeSlide.imageFilterClass ?? ''}`}
                     />
                   </AnimatePresence>
                 ) : (
@@ -431,17 +436,17 @@ export function HeroSection({
                       type="button"
                       onClick={goToPrevSlide}
                       aria-label="Previous slide"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-950/70 hover:bg-[#D46212] text-white border border-white/30 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
-                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                      <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={goToNextSlide}
                       aria-label="Next slide"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-950/70 hover:bg-[#D46212] text-white border border-white/30 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
-                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                      <ChevronRight className="w-5 h-5" aria-hidden="true" />
                     </button>
                   </>
                 )}

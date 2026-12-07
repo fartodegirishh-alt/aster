@@ -69,6 +69,18 @@ function ProductDetailView({
   onSelectProductForQuote: (productName: string) => void;
   onNavigate?: (pageId: PageId) => void;
 }) {
+  const galleryList =
+    product.galleryImages && product.galleryImages.length > 0
+      ? product.galleryImages
+      : [product.image];
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [product.id]);
+
+  const currentImage = galleryList[activeImageIndex] ?? product.image;
+
   const relatedProducts = product.relatedIds
     .map((id) => PRODUCTS.find((p) => p.id === id))
     .filter((item): item is ProductItem => Boolean(item));
@@ -99,20 +111,53 @@ function ProductDetailView({
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 rounded-xl border border-slate-200 bg-white overflow-hidden"
+            className="lg:col-span-5 space-y-3"
           >
-            <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-              <ProductImage
-                src={product.image}
-                alt={product.imageAlt}
-                category={product.category}
-                eager
-              />
+            <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+              <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+                <ProductImage
+                  src={currentImage}
+                  alt={product.imageAlt}
+                  category={product.category}
+                  eager
+                />
+              </div>
+              <div className="px-5 py-4 bg-[#F2F7FA] border-t border-sky-100 flex items-center justify-between text-xs">
+                <span className="font-mono font-semibold text-[#D46212]">{product.code}</span>
+                <span className="font-medium text-[#0284B2]">{product.category}</span>
+              </div>
             </div>
-            <div className="px-5 py-4 bg-[#F2F7FA] border-t border-sky-100 flex items-center justify-between text-xs">
-              <span className="font-mono font-semibold text-[#D46212]">{product.code}</span>
-              <span className="font-medium text-[#0284B2]">{product.category}</span>
-            </div>
+
+            {galleryList.length > 1 && (
+              <div className="grid grid-cols-2 gap-3" role="group" aria-label="Product views">
+                {galleryList.map((imgSrc, idx) => {
+                  const isSelected = idx === activeImageIndex;
+                  return (
+                    <button
+                      key={imgSrc}
+                      type="button"
+                      onClick={() => setActiveImageIndex(idx)}
+                      aria-label={`View ${idx + 1} of ${product.name}`}
+                      aria-pressed={isSelected}
+                      className={`group rounded-lg border overflow-hidden bg-white p-1.5 transition-all cursor-pointer ${
+                        isSelected
+                          ? 'border-[#0284B2] ring-2 ring-[#0284B2]/25'
+                          : 'border-slate-200 hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="aspect-[4/3] overflow-hidden rounded bg-white">
+                        <ProductImage
+                          src={imgSrc}
+                          alt={`${product.imageAlt} – View ${idx + 1}`}
+                          category={product.category}
+                          eager
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </motion.div>
 
           {/* Product Details & Specifications */}
@@ -339,29 +384,41 @@ function ProductDetailView({
                     e.preventDefault();
                     onSelectRelated(rel.id);
                   }}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.25, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: 0.05 + idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ y: -3 }}
-                  className="group rounded-xl border border-slate-200 bg-white p-5 hover:border-[#0284B2] hover:shadow-md transition-colors flex flex-col justify-between"
+                  className="group rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-[#0284B2] hover:shadow-md transition-colors flex flex-col"
                 >
-                  <div>
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <span className="font-mono font-semibold text-[#D46212]">{rel.code}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{rel.category}</span>
-                    </div>
-                    <h3 className="mt-1.5 font-display text-lg font-semibold text-slate-900 group-hover:text-[#0284B2] transition-colors">
-                      {rel.name}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-2">
-                      {rel.summary}
-                    </p>
+                  <div className="h-44 w-full bg-white border-b border-slate-100 overflow-hidden relative shrink-0">
+                    <ProductImage
+                      src={rel.image}
+                      alt={rel.imageAlt}
+                      category={rel.category}
+                      eager
+                    />
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284B2]">
-                    <span>View {rel.name} Specifications</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                        <span className="font-mono font-semibold text-[#D46212]">{rel.code}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{rel.category}</span>
+                      </div>
+                      <h3 className="mt-1.5 font-display text-lg font-semibold text-slate-900 group-hover:text-[#0284B2] transition-colors">
+                        {rel.name}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-2">
+                        {rel.cardSummary ?? rel.summary}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284B2]">
+                      <span>View {rel.name} Specifications</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
                 </motion.a>
               ))}
@@ -492,12 +549,11 @@ export function ProductsSection({
               <motion.article
                 key={product.id}
                 layout
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.28,
-                  delay: Math.min(idx * 0.05, 0.25),
+                  duration: 0.26,
+                  delay: Math.min(idx * 0.04, 0.2),
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 whileHover={{ y: -4 }}

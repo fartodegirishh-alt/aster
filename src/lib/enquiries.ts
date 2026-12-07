@@ -14,7 +14,7 @@ import {
 import { db, handleFirestoreError, OperationType, OWNER_ADMIN_EMAIL } from './firebase';
 
 export type EnquiryStatus = 'new' | 'reviewed' | 'quoted' | 'closed';
-export type EnquiryCategory = 'Valves' | 'Manifolds' | 'Fittings & Tubes';
+export type EnquiryCategory = 'Valves' | 'Manifolds' | 'Tube Fittings & Connectors';
 
 export interface NewEnquiryInput {
   name: string;
@@ -44,7 +44,7 @@ export interface EnquiryRecord {
   updatedAt: Timestamp | null;
 }
 
-const VALID_CATEGORIES: EnquiryCategory[] = ['Valves', 'Manifolds', 'Fittings & Tubes'];
+const VALID_CATEGORIES: EnquiryCategory[] = ['Valves', 'Manifolds', 'Tube Fittings & Connectors'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function sanitizeString(value: string, maxLen: number): string {
