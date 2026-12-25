@@ -8,9 +8,7 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  Moon,
   Phone,
-  Sun,
   X,
 } from 'lucide-react';
 import {
@@ -25,8 +23,6 @@ import type { PageId } from './HeroSection';
 interface NavbarProps {
   activePage: PageId;
   activeCategory: ProductCategory;
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
   onNavigate: (pageId: PageId) => void;
   onSelectCatalog: (category: ProductCategory, sectionId?: string) => void;
 }
@@ -43,8 +39,6 @@ const NAV_LINKS: { id: PageId; label: string }[] = [
 export function Navbar({
   activePage,
   activeCategory,
-  theme,
-  onToggleTheme,
   onNavigate,
   onSelectCatalog,
 }: NavbarProps) {
@@ -158,7 +152,7 @@ export function Navbar({
               alt="Aster Engineering Logo"
               width={621}
               height={360}
-              className="h-9 sm:h-11 w-auto object-contain shrink-0 dark:brightness-110"
+              className="h-9 sm:h-11 w-auto object-contain shrink-0"
             />
             <div className="flex flex-col">
               <span className="font-display font-bold text-lg sm:text-2xl lg:text-[25px] tracking-tight text-slate-900 leading-none whitespace-nowrap">
@@ -233,28 +227,8 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Theme Toggle + Primary Action + Mobile Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0" onMouseEnter={() => setProductsMenuOpen(false)}>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284B2]"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="w-4 h-4 text-[#F58C3B]" aria-hidden="true" />
-                  <span className="hidden sm:inline">Light</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4 text-[#0284B2]" aria-hidden="true" />
-                  <span className="hidden sm:inline">Dark</span>
-                </>
-              )}
-            </button>
-
+          {/* Primary Action + Mobile Hamburger */}
+          <div className="flex items-center gap-3 shrink-0" onMouseEnter={() => setProductsMenuOpen(false)}>
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
