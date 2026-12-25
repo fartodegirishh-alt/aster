@@ -992,6 +992,250 @@ export const PRODUCTS: ProductItem[] = [
     relatedIds: ['bulkhead-reducer', 'bulkhead-elbow', 'bulkhead-male-connector'],
     image: '/src/assets/images/bulkhead_reducing_union_aster_v2_1796208247830.jpg',
   },
+  {
+    id: 'bulkhead-union',
+    code: 'AE-TF-BU',
+    category: 'Tube Fittings & Connectors',
+    name: 'Bulkhead Union',
+    seoTitle:
+      'Bulkhead Union Pune | Double-Ferrule Inch & Metric Tube Union – Aster Engineering',
+    seoDescription:
+      'Bulkhead Union in Double-Ferrule design for secure, leak-tight instrumentation tube connections in SS 316, CS, Brass & Monel across 1/16" to 2" inch and 3 mm to 38 mm metric sizes. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Stainless steel Bulkhead Union Double-Ferrule fitting with Aster laser logo marking and four diagonal background watermarks by Aster Engineering Pune',
+    summary:
+      'Tube Unions feature a reliable double-ferrule design for secure, leak-tight connections in instrumentation tube fitting systems. Available in SS, CS, Brass, and Monel, they are offered in sizes from 1/16" to 2" (inch) and 3 mm to 38 mm (metric) to suit a wide range of industrial applications.',
+    cardSummary:
+      'Double-Ferrule Bulkhead Union for secure, leak-tight instrumentation tube connections across 1/16"–2" inch & 3–38 mm metric OD sizes.',
+    pressureRating: 'As per Double-Ferrule Tube Rating',
+    materials: 'SS 316, CS, Brass, Monel',
+    sizeRange: '1/16" to 2" Inch OD · 3 mm to 38 mm Metric OD',
+    endConnections: 'Double-Ferrule Tube Ends (Bulkhead Mount)',
+    standards: 'Heat-code traceable · 100% tested',
+    features: [
+      'Full dimensions published for every size: T Tube OD, A, Ax, C, D, E min., F A/F, G A/F, H, Hx.',
+      'Body materials: SS 316, Brass, Monel.',
+      'Sizes: 3 mm, 6 mm, 8 mm, 10 mm, 12 mm, 14 mm, 15 mm, 16 mm, 18 mm, 20 mm, 25 mm, 30 mm, 32 mm, 38 mm, 1/16 in, 1/8 in, 1/4 in, 5/16 in, 3/8 in, 1/2 in, 5/8 in, 3/4 in, 1 in, 1-1/4 in, 1-1/2 in, 2 in.',
+    ],
+    applications: [
+      'Through-panel and bulkhead instrumentation tube connections',
+      'Process control and analyzer cabinets',
+      'Oil & Gas, chemical & petrochemical plants',
+      'Hydraulic & pneumatic instrumentation lines',
+    ],
+    relatedIds: ['bulkhead-reducing-union', 'bulkhead-elbow', 'bulkhead-male-connector'],
+    image: '/assets/aistudio/image_5d4c228e.png',
+  },
+  {
+    id: 'butt-weld-pipe-connector',
+    code: 'AE-TF-BWPC',
+    category: 'Tube Fittings & Connectors',
+    name: 'Butt Weld Pipe Connector',
+    seoTitle:
+      'Butt Weld Pipe Connector Pune | Double-Ferrule Tube to Pipe Weld Fitting – Aster Engineering',
+    seoDescription:
+      'Butt Weld Pipe Connector in Double-Ferrule design for secure, leak-tight instrumentation tube-to-pipe connections in SS 316, CS, Brass & Monel across 1/16" to 2" inch and 3 mm to 38 mm metric sizes. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Stainless steel Butt Weld Pipe Connector Double-Ferrule fitting with Aster laser logo marking and four diagonal background watermarks by Aster Engineering Pune',
+    summary:
+      'Butt Weld Pipe Connectors feature a reliable double-ferrule design for secure, leak-tight connections in instrumentation tube fitting systems. Available in SS, CS, Brass, and Monel, they are offered in sizes from 1/16" to 2" (inch) and 3 mm to 38 mm (metric) to suit a wide range of industrial applications.',
+    cardSummary:
+      'Double-Ferrule Butt Weld Pipe Connector in SS 316, CS, Brass & Monel across 1/16"–2" inch & 3–38 mm metric OD sizes.',
+    pressureRating: 'As per Double-Ferrule & Pipe Weld Rating',
+    materials: 'SS 316, CS, Brass, Monel',
+    sizeRange: '1/16" to 2" Inch OD · 3 mm to 38 mm Metric OD',
+    endConnections: 'Double-Ferrule Tube OD × Pipe Weld Male (Butt Weld)',
+    standards: 'Heat-code traceable · 100% tested',
+    features: [
+      'Full dimensions published for every size: T Tube OD, Pipe Weld Male, A, B, C, D, E min., F A/F, G A/F, H.',
+      'Body materials: SS 316, Brass, Monel.',
+      'Sizes: 3 mm, 6 mm, 8 mm, 10 mm, 12 mm, 16 mm, 20 mm, 22 mm, 25 mm, 30 mm, 32 mm, 38 mm, 1/8 in, 1/4 in, 5/16 in, 3/8 in, 1/2 in, 5/8 in, 3/4 in, 1 in, 1-1/4 in, 1-1/2 in.',
+    ],
+    applications: [
+      'Instrumentation tubing to butt-weld pipe connections',
+      'High-pressure oil & gas and petrochemical lines',
+      'Power generation & process control systems',
+      'Chemical plants and permanent leak-tight impulse lines',
+    ],
+    relatedIds: ['bulkhead-union', 'o-seal-male-adapter', 'bulkhead-male-connector'],
+    image: '/assets/aistudio/image_7dfab7eb.png',
+  },
+  {
+    id: 'butt-weld-pipe-elbow',
+    code: 'AE-TF-BWPE',
+    category: 'Tube Fittings & Connectors',
+    name: 'Butt Weld Pipe Elbow',
+    seoTitle:
+      'Butt Weld Pipe Elbow Pune | Double-Ferrule 90° Tube to Pipe Weld Elbow – Aster Engineering',
+    seoDescription:
+      'Butt Weld Pipe Elbow in Double-Ferrule design for secure, leak-tight instrumentation tube-to-pipe connections in SS, CS, Brass & Monel across 1/16" to 2" inch and 3 mm to 38 mm metric sizes. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Stainless steel Butt Weld Pipe Elbow Double-Ferrule fitting with Aster laser logo marking and four diagonal background watermarks by Aster Engineering Pune',
+    summary:
+      'Butt Weld Pipe Elbows feature a reliable Double-Ferrule Design for secure, leak-tight connections in instrumentation tube fitting systems. Available in SS, CS, Brass, and Monel, they are offered in sizes from 1/16" to 2" (inch) and 3 mm to 38 mm (metric) to suit a wide range of industrial applications.',
+    cardSummary:
+      'Double-Ferrule 90° Butt Weld Pipe Elbow in SS, CS, Brass & Monel across 1/16"–2" inch & 3–38 mm metric OD sizes.',
+    pressureRating: 'As per Double-Ferrule & Pipe Weld Rating',
+    materials: 'SS, Brass, Monel, CS',
+    sizeRange: '1/16" to 2" Inch OD · 3 mm to 38 mm Metric OD',
+    endConnections: 'Double-Ferrule Tube OD × Pipe Weld Male (90° Butt Weld Elbow)',
+    standards: 'Heat-code traceable · 100% tested',
+    features: [
+      'Full dimensions published for every size: T Tube OD, Pipe Weld Male, A, B, C, D, E min., F A/F, G A/F, Hx.',
+      'Body materials: SS, Brass, Monel & CS.',
+      'Sizes: 1/4 in, 3/8 in, 1/2 in, 3/4 in, 1 in, 1-1/4 in, 1-1/2 in.',
+    ],
+    applications: [
+      '90° instrumentation tubing to butt-weld pipe connections',
+      'High-pressure oil & gas and petrochemical lines',
+      'Power generation & process control systems',
+      'Chemical plants and permanent leak-tight impulse lines',
+    ],
+    relatedIds: ['butt-weld-pipe-connector', 'bulkhead-elbow', '45-degree-male-elbow'],
+    image: '/assets/aistudio/image_3f48ddf8.png',
+  },
+  {
+    id: 'coupling-cap',
+    code: 'AE-TF-CC',
+    category: 'Tube Fittings & Connectors',
+    name: 'Coupling Cap',
+    seoTitle:
+      'Coupling Cap Pune | Double-Ferrule Inch & Metric Tube Coupling Cap – Aster Engineering',
+    seoDescription:
+      'Coupling Cap in Double-Ferrule design for secure, leak-tight instrumentation tube fitting systems in SS, CS, Brass & Monel across 1/16" to 2" inch and 3 mm to 38 mm metric sizes. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Stainless steel Coupling Cap Double-Ferrule fitting with Aster laser logo marking and four diagonal background watermarks by Aster Engineering Pune',
+    summary:
+      'Coupling Caps feature a reliable Double-Ferrule design for secure, leak-tight connections in instrumentation tube fitting systems. Available in SS, CS, Brass, and Monel, they are offered in sizes from 1/16" to 2" (inch) and 3 mm to 38 mm (metric) to suit a wide range of industrial applications.',
+    cardSummary:
+      'Double-Ferrule Coupling Cap in SS, CS, Brass & Monel across 1/16"–2" inch & 3–38 mm metric OD sizes.',
+    pressureRating: 'As per Double-Ferrule Tube Rating',
+    materials: 'SS, Brass, Monel, CS',
+    sizeRange: '1/16" to 2" Inch OD · 3 mm to 38 mm Metric OD',
+    endConnections: 'Double-Ferrule Tube End (Coupling Cap)',
+    standards: 'Heat-code traceable · 100% tested',
+    features: [
+      'Full dimensions published for every size: T Tube OD, L, G A/F, Aster Engineering Part No.',
+      'Body materials: SS, Brass, Monel & CS.',
+      'Sizes: 3 mm, 6 mm, 8 mm, 10 mm, 12 mm, 14 mm, 15 mm, 16 mm, 18 mm, 20 mm, 22 mm, 25 mm, 28 mm, 30 mm, 32 mm, 38 mm, 1/16 in, 1/8 in, 1/4 in, 5/16 in, 3/8 in, 1/2 in, 5/8 in, 3/4 in, 7/8 in, 1 in, 1-1/4 in, 1-1/2 in, 2 in.',
+    ],
+    applications: [
+      'Instrumentation tube end sealing and blanking',
+      'Process control & analyzer line termination',
+      'Oil & Gas, chemical & petrochemical plants',
+      'Hydraulic & pneumatic instrumentation circuits',
+    ],
+    relatedIds: ['back-ferrule', 'bulkhead-union', 'butt-weld-pipe-connector'],
+    image: '/assets/aistudio/image_644562ae.png',
+  },
+  {
+    id: 'female-adapter',
+    code: 'AE-TF-FA',
+    category: 'Tube Fittings & Connectors',
+    name: 'Female Adapter',
+    seoTitle:
+      'Female Adapter Pune | Double-Ferrule NPT/BSP/BSPT Tube Adapter – Aster Engineering',
+    seoDescription:
+      'Female Adapter in Double-Ferrule design connecting Inch & Metric instrumentation tubing to threaded ports with Female NPT, BSP & BSPT ends in SS, Brass, CS & Monel. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Stainless steel Female Adapter Double-Ferrule fitting with Aster laser logo marking and four diagonal background watermarks by Aster Engineering Pune',
+    summary:
+      'Aster Engineering Female Adapters feature a reliable Double-Ferrule Design for secure, leak-tight connections between instrumentation tubing and threaded ports. They provide excellent tube gripping, sealing performance, and dependable service in demanding operating conditions. Available in SS, Brass, CS, and Monel, with a wide range of Inch and Metric Tube OD sizes and Female ends in NPT, BSP, and BSPT threads.',
+    cardSummary:
+      'Double-Ferrule Female Adapter in SS, Brass, Monel & CS with Female NPT, BSPT & ISO Parallel RP/RS ends across 6–38 mm & 1/4"–1-1/2".',
+    pressureRating: 'As per Double-Ferrule & Thread Rating',
+    materials: 'SS, Brass, Monel, CS',
+    sizeRange: '6 mm to 38 mm Metric · 1/4 in to 1-1/2 in Inch OD',
+    endConnections:
+      'Double-Ferrule Tube OD × Female NPT, ISO Taper (BSPT), ISO Parallel RP, ISO Parallel RS',
+    standards: 'Heat-code traceable · 100% tested',
+    features: [
+      'Full dimensions published for every size: T Tube OD, P ISO Female, A, B, E min., F A/F, Aster Engineering Part No.',
+      'Body materials: SS, Brass, Monel & CS.',
+      'Thread systems: NPT, ISO Taper (BSPT), ISO Parallel RP, ISO Parallel RS.',
+      'Sizes: 6 mm, 8 mm, 10 mm, 12 mm, 16 mm, 22 mm, 25 mm, 32 mm, 38 mm, 1/4 in, 3/8 in, 1/2 in, 3/4 in, 1 in, 1-1/4 in, 1-1/2 in.',
+    ],
+    applications: [
+      'Instrumentation tubing to female-threaded port connections',
+      'Process control & analyzer lines',
+      'Oil & Gas, chemical & petrochemical instrumentation',
+      'Hydraulic & pneumatic systems',
+    ],
+    relatedIds: ['o-seal-male-adapter', 'bulkhead-female-connector', 'bulkhead-union'],
+    image: '/assets/aistudio/image_a89969cb.png',
+  },
+  {
+    id: 'female-branch-tee',
+    code: 'AE-TF-FBT',
+    category: 'Tube Fittings & Connectors',
+    name: 'Female Branch Tee',
+    seoTitle:
+      'Female Branch Tee Pune | Double-Ferrule NPT/BSP/BSPT Tube Branch Tee – Aster Engineering',
+    seoDescription:
+      'Female Branch Tee with two Tube OD connections and a female-threaded branch outlet in NPT, BSPT & ISO Parallel RP/RS threads, available in SS, Brass, CS & Monel across 3–25 mm & 1/8"–1" sizes. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Stainless steel Female Branch Tee Double-Ferrule fitting with Aster laser logo marking and four diagonal background watermarks by Aster Engineering Pune',
+    summary:
+      'Female Branch Tees are designed to provide secure, leak-tight connections between instrumentation tubing and female-threaded ports, with Tube OD connections on two sides and a female-threaded branch outlet. Available in SS, Brass, CS & Monel. Offered in a wide range of Inch and Metric Tube OD sizes, with the branch female thread available in NPT, BSP & BSPT configurations.',
+    cardSummary:
+      'Double-Ferrule Female Branch Tee with Tube OD run ends and Female NPT, BSPT & ISO Parallel RP/RS branch in SS, Brass, Monel & CS.',
+    pressureRating: 'As per Double-Ferrule & Thread Rating',
+    materials: 'SS, Brass, Monel, CS',
+    sizeRange: '3 mm to 25 mm Metric · 1/8 in to 1 in Inch OD',
+    endConnections:
+      '2× Double-Ferrule Tube OD × Female Branch NPT, ISO Taper (BSPT), ISO Parallel RP, ISO Parallel RS',
+    standards: 'Heat-code traceable · 100% tested',
+    features: [
+      'Full dimensions published for every size: T Tube OD, P NPT Female, A, Ax, B, C, D, E min., F A/F, G A/F.',
+      'Body materials: SS, Brass, Monel, CS.',
+      'Thread systems: NPT, ISO Taper (BSPT), ISO Parallel RP, ISO Parallel RS.',
+      'Sizes: 3 mm, 6 mm, 8 mm, 10 mm, 12 mm, 16 mm, 25 mm, 1/8 in, 1/4 in, 3/8 in, 1/2 in, 3/4 in, 1 in.',
+    ],
+    applications: [
+      'Instrumentation branch take-offs for pressure gauges and transmitters',
+      'Process control & analyzer impulse lines',
+      'Oil & Gas, chemical & petrochemical plants',
+      'Hydraulic & pneumatic instrumentation circuits',
+    ],
+    relatedIds: ['female-adapter', 'bulkhead-female-connector', 'bulkhead-union'],
+    image: '/assets/aistudio/image_670faa21.png',
+  },
+  {
+    id: 'female-connector',
+    code: 'AE-TF-FC',
+    category: 'Tube Fittings & Connectors',
+    name: 'Female Connector',
+    seoTitle:
+      'Female Connector Pune | Double-Ferrule NPT/BSPP/BSPT Tube Connector – Aster Engineering',
+    seoDescription:
+      'Female Connector providing secure, leak-tight connections between Inch & Metric instrumentation tubing and male-threaded ports with Female NPT, BSPP & BSPT ends in SS 316, Brass, CS & Monel. Heat-code traceable and 100% tested.',
+    imageAlt:
+      'Stainless steel Female Connector Double-Ferrule fitting with Aster laser logo marking and four diagonal background watermarks by Aster Engineering Pune',
+    summary:
+      'Female Connectors are designed to provide secure, leak-tight connections between instrumentation tubing and male-threaded ports. They feature a Tube OD connection on one side and a female-threaded connection on the other side, available in SS, Brass, CS & Monel. Offered in a wide range of Inch and Metric Tube OD sizes, with female ends available in NPT, BSP & BSPT thread configurations.',
+    cardSummary:
+      'Double-Ferrule Female Connector linking Tube OD to Female NPT, BSPP & BSPT ports across 3–38 mm & 1/16"–1-1/2" in SS 316, Brass, CS & Monel.',
+    pressureRating: 'As per Double-Ferrule & Thread Rating',
+    materials: 'SS 316, Brass, CS, Monel',
+    sizeRange: '3 mm to 38 mm Metric · 1/16 in to 1-1/2 in Inch OD',
+    endConnections: 'Double-Ferrule Tube OD × Female NPT, BSPP, BSPT',
+    standards: 'Heat-code traceable · 100% tested',
+    features: [
+      'Full dimensions published for every size: T Tube OD, P ISO Female, A, B, C, D, E min, F A/F, G A/F, H.',
+      'Body materials: SS 316, Brass (CS & Monel also available).',
+      'Thread systems: NPT, BSPP, BSPT.',
+      'Sizes: 3 mm, 6 mm, 8 mm, 10 mm, 12 mm, 15 mm, 16 mm, 20 mm, 22 mm, 25 mm, 32 mm, 38 mm, 1/16 in, 1/8 in, 1/4 in, 5/16 in, 3/8 in, 1/2 in, 5/8 in, 3/4 in, 1 in, 1-1/4 in, 1-1/2 in.',
+      '51 standard part configurations published for this product.',
+    ],
+    applications: [
+      'Instrumentation tubing to male-threaded port connections',
+      'Pressure gauges, switches & transmitter hook-ups',
+      'Oil & Gas, chemical & petrochemical plants',
+      'Hydraulic & pneumatic instrumentation circuits',
+    ],
+    relatedIds: ['female-adapter', 'bulkhead-female-connector', 'female-branch-tee'],
+    image: '/assets/aistudio/image_8b7e4b87.png',
+  },
 ];
 
 export interface IndustryItem {
