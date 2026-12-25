@@ -56,6 +56,29 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('All');
   const [selectedSection, setSelectedSection] = useState<string | undefined>(undefined);
   const [preselectedProduct, setPreselectedProduct] = useState<string>('');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
+      return 'dark';
+    }
+    try {
+      return localStorage.getItem('aster-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('aster-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   useEffect(() => {
     applySeoForRoute(route);
@@ -129,6 +152,8 @@ export default function App() {
           <Navbar
             activePage={navHighlightPage}
             activeCategory={selectedCategory}
+            theme={theme}
+            onToggleTheme={toggleTheme}
             onNavigate={navigateToPage}
             onSelectCatalog={navigateToCatalog}
           />

@@ -152,7 +152,7 @@ function FeaturedProductCard({
           e.preventDefault();
           onOpenProduct(product.id);
         }}
-        className="aspect-[4/3] w-full bg-white border-b border-slate-200 overflow-hidden block"
+        className="aspect-[4/3] w-full bg-white product-photo-surface border-b border-slate-200 overflow-hidden block"
       >
         {!failed ? (
           <img
@@ -164,7 +164,7 @@ function FeaturedProductCard({
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
-            className="w-full h-full object-contain bg-white p-2 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+            className="w-full h-full object-contain bg-white product-photo-surface p-2 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-slate-100 text-slate-600">

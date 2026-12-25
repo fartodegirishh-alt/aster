@@ -34,7 +34,7 @@ export function Footer({ onNavigate, onSelectProductSlug }: FooterProps) {
                 height={360}
                 loading="lazy"
                 decoding="async"
-                className="h-10 w-auto object-contain shrink-0"
+                className="h-10 w-auto object-contain shrink-0 dark:brightness-110"
               />
               <div>
                 <div className="font-display text-2xl font-bold text-slate-900 tracking-tight leading-none">

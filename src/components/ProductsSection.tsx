@@ -51,7 +51,7 @@ function ProductImage({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="w-full h-full object-contain bg-white p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+      className="w-full h-full object-contain bg-white product-photo-surface p-2 transition-transform duration-300 group-hover:scale-[1.03]"
     />
   );
 }
@@ -114,7 +114,7 @@ function ProductDetailView({
             className="lg:col-span-5 space-y-3"
           >
             <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-              <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+              <div className="aspect-[4/3] bg-white product-photo-surface overflow-hidden relative">
                 <ProductImage
                   src={currentImage}
                   alt={product.imageAlt}
@@ -139,13 +139,13 @@ function ProductDetailView({
                       onClick={() => setActiveImageIndex(idx)}
                       aria-label={`View ${idx + 1} of ${product.name}`}
                       aria-pressed={isSelected}
-                      className={`group rounded-lg border overflow-hidden bg-white p-1.5 transition-all cursor-pointer ${
+                      className={`group rounded-lg border overflow-hidden bg-white product-photo-surface p-1.5 transition-all cursor-pointer ${
                         isSelected
                           ? 'border-[#0284B2] ring-2 ring-[#0284B2]/25'
                           : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      <div className="aspect-[4/3] overflow-hidden rounded bg-white">
+                      <div className="aspect-[4/3] overflow-hidden rounded bg-white product-photo-surface">
                         <ProductImage
                           src={imgSrc}
                           alt={`${product.imageAlt} – View ${idx + 1}`}
@@ -390,7 +390,7 @@ function ProductDetailView({
                   whileHover={{ y: -3 }}
                   className="group rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-[#0284B2] hover:shadow-md transition-colors flex flex-col"
                 >
-                  <div className="h-44 w-full bg-white border-b border-slate-100 overflow-hidden relative shrink-0">
+                  <div className="h-44 w-full bg-white product-photo-surface border-b border-slate-100 overflow-hidden relative shrink-0">
                     <ProductImage
                       src={rel.image}
                       alt={rel.imageAlt}
@@ -565,7 +565,7 @@ export function ProductsSection({
                     e.preventDefault();
                     onSelectProductSlug(product.id);
                   }}
-                  className="h-52 w-full bg-white border-b border-slate-100 overflow-hidden relative block shrink-0"
+                  className="h-52 w-full bg-white product-photo-surface border-b border-slate-100 overflow-hidden relative block shrink-0"
                 >
                   <ProductImage
                     src={product.image}
